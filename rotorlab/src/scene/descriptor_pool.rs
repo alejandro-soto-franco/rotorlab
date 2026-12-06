@@ -1,8 +1,8 @@
 //! Per-scene Vulkan descriptor pool.
 //!
-//! Plan 3 pipelines (point, line, plane) communicate per-draw state
+//! The pipelines (point, line, plane) communicate per-draw state
 //! exclusively through push constants, so no descriptor sets are
-//! allocated from this pool during the Plan 3 frame loop. The pool is
+//! allocated from this pool during the frame loop. The pool is
 //! created anyway so that [`FrameContext`](crate::scene::FrameContext)
 //! has a stable, per-frame slot to point at, and so future pipelines
 //! (textured glyph, shaded mesh, anything that needs a uniform buffer)
@@ -21,7 +21,7 @@ use crate::render::Device;
 
 /// A small `VkDescriptorPool` owned by the scene.
 ///
-/// In Plan 3 nothing allocates from this pool; it exists so future
+/// Nothing allocates from this pool; it exists so future
 /// drawables that need uniform-buffer descriptor sets can plumb
 /// through [`FrameContext`](crate::scene::FrameContext) without
 /// changing the scene surface.
@@ -38,7 +38,7 @@ impl DescriptorPool {
     /// uniform-buffer sets.
     ///
     /// The pool currently advertises capacity for one
-    /// `UNIFORM_BUFFER` set; this is wasted space in Plan 3 (no
+    /// `UNIFORM_BUFFER` set; this is unused space (no
     /// drawable allocates from it) but matches the eventual usage and
     /// avoids the `max_sets = 0` driver trap.
     ///
@@ -69,7 +69,7 @@ impl DescriptorPool {
 impl Drop for DescriptorPool {
     fn drop(&mut self) {
         // Safety: caller ensures no in-flight Vulkan work uses sets
-        // allocated from this pool (Plan 3 never allocates any). The
+        // allocated from this pool (none is ever allocated). The
         // device is kept alive via `self.device` (`Arc<Device>`).
         unsafe {
             self.device.raw.destroy_descriptor_pool(self.raw, None);

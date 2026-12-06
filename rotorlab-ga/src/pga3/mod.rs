@@ -21,14 +21,14 @@
 //! - [`shapes`]: named-field shape structs that store only the
 //!   non-zero blades for each geometric primitive. The dense
 //!   newtypes in [`factories`] remain the reference oracle; the
-//!   shape structs are an optimisation layer (Stage 7).
+//!   shape structs are an optimisation layer.
 //! - [`bridge`]: round-trip conversions between the named-field
 //!   shape structs in [`shapes`] and the dense
-//!   [`crate::multivector::Multivector<Pga3>`] (Stage 8). Defines
+//!   [`crate::multivector::Multivector<Pga3>`]. Defines
 //!   [`BridgeError`] for out-of-shape extraction failures.
 //! - [`specialised`]: shape-to-shape methods on
 //!   [`shapes::Motor`] for the hot-path operations the engine uses
-//!   every frame (Stage 9). Each method takes named-field shape
+//!   every frame. Each method takes named-field shape
 //!   inputs and returns named-field shape outputs without forcing
 //!   callers to round-trip through [`crate::multivector::Multivector<Pga3>`]
 //!   manually.
@@ -54,7 +54,7 @@ mod tests {
     #[test]
     #[allow(deprecated)]
     fn cayley_flat_matches_nested_table() {
-        // Stage-1 acceptance: the new flat row-major slice must agree with the
+        // The flat row-major slice must agree with the
         // legacy nested-array accessor on every one of the 256 entries.
         let nested = Pga3::cayley_table();
         assert_eq!(Pga3::CAYLEY.len(), 256);

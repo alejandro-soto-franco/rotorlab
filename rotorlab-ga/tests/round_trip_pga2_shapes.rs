@@ -1,4 +1,4 @@
-//! Stage 11 integration tests for the [`rotorlab_ga::pga2::bridge`]
+//! Integration tests for the [`rotorlab_ga::pga2::bridge`]
 //! layer.
 //!
 //! Three properties are checked for each of the six PGA2 shape structs

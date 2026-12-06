@@ -1,10 +1,9 @@
 //! Visual-style primitives shared by drawables.
 //!
-//! Plan 3 Task 5 introduces [`Color`], a linear-space RGBA value used by
-//! the [`Point`](crate::object::Point) drawable and (Task 7) the
-//! [`Line`](crate::object::Line) drawable. Plan 3 Task 7 adds
-//! [`Stroke`], the line-styling primitive of `Line` (and, in
-//! Task 8, by the wireframe edges of `Plane`).
+//! [`Color`] is a linear-space RGBA value used by
+//! the [`Point`](crate::object::Point) and [`Line`](crate::object::Line)
+//! drawables. [`Stroke`] is the line-styling primitive of `Line` and of
+//! the wireframe edges of `Plane`.
 
 /// Linear-space RGBA colour with `f32` components.
 ///
@@ -14,8 +13,8 @@
 /// straight (not premultiplied); the point pipeline multiplies the
 /// alpha by an antialiasing edge factor in the fragment shader.
 ///
-/// Plan 4 / Plan 6 may add gamma helpers (`from_srgb_u8`, `to_srgb`);
-/// for now everything in the engine is linear-sRGB f32.
+/// There are no gamma helpers (`from_srgb_u8`, `to_srgb`);
+/// everything in the engine is linear-sRGB f32.
 #[derive(Copy, Clone, Debug, PartialEq)]
 pub struct Color {
     /// Red channel, linear sRGB.

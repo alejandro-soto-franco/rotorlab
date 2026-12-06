@@ -4,8 +4,8 @@
 //! These are the legacy "dense" surface: each newtype wraps a full
 //! [`Multivector<Pga3>`] and pays the cost of all 16 blades even when
 //! only a handful are non-zero. The named-field optimisation layer
-//! lives in [`crate::pga3::shapes`] (Stage 7); the bridge between the
-//! two representations lands in Stage 8.
+//! lives in [`crate::pga3::shapes`]; the bridge between the
+//! two representations is in [`crate::pga3::bridge`].
 
 use super::algebra::Pga3;
 use crate::motor::{Motor, Rotor, Translator};

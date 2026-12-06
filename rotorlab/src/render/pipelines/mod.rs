@@ -14,9 +14,8 @@ pub use triangle::TrianglePipeline;
 
 /// Object-safe interface for a compiled graphics pipeline.
 ///
-/// Implemented by every pipeline (Plan 3 ships
-/// [`TrianglePipeline`], Tasks 4 and 6 add the point and line
-/// pipelines). Stored by
+/// Implemented by every pipeline ([`TrianglePipeline`], the point pipeline and the line
+/// pipeline). Stored by
 /// [`PipelineCache`](crate::render::PipelineCache) as
 /// `Arc<dyn Pipeline>` so drawables can fetch a pipeline by
 /// [`PipelineId`](crate::render::pipeline_cache::PipelineId) without

@@ -1,11 +1,9 @@
 //! Drawable objects rendered by a [`Scene`](crate::scene::Scene).
 //!
-//! Plan 3 Task 3 introduces the [`Drawable`] trait and the [`Aabb`]
-//! bounds type. Plan 3 Task 5 adds the first drawable
-//! ([`Point`]) and the [`Color`] visual-style primitive. Plan 3
-//! Task 7 adds the [`Line`] drawable and the [`Stroke`] styling
-//! primitive. Plan 3 Task 8 adds the [`Plane`] wireframe drawable.
-//! Plan 3 Task 11 adds the capability traits ([`Translatable`],
+//! The module defines the [`Drawable`] trait and the [`Aabb`]
+//! bounds type, the drawables [`Point`], [`Line`] and [`Plane`] (a wireframe),
+//! the [`Color`] and [`Stroke`] visual-style primitives, and the
+//! capability traits ([`Translatable`],
 //! [`Rotatable`], [`MotorBacked`], [`HasOpacity`]) used by the stock
 //! animation set.
 

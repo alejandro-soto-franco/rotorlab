@@ -1,7 +1,6 @@
 //! Stock opacity animations: [`FadeIn`] and [`FadeOut`].
 //!
-//! Plan 3 Task 11 ships the simplest possible opacity animations:
-//! both drive a [`HasOpacity`] target by writing the eased alpha into
+//! Both animations drive a [`HasOpacity`] target by writing the eased alpha into
 //! the target's opacity each frame.
 //!
 //! - [`FadeIn`] writes `alpha` directly. After `interpolate(1.0)` and

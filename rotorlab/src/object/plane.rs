@@ -2,19 +2,18 @@
 //! wireframe quad via the
 //! [`LinePipeline`](crate::render::pipelines::LinePipeline).
 //!
-//! Plan 3 Task 8 ships the wireframe-only path: the plane is clipped to
+//! Only the wireframe path exists: the plane is clipped to
 //! a square of side `2 * view_extent` centred at the plane's closest
 //! point to the world origin, and rendered as four [`Line`] edges
 //! sharing a common [`Stroke`]. The four corners are computed by
 //! sweeping `view_extent` units along an in-plane orthonormal basis
 //! `(u, v)` derived from the plane normal.
 //!
-//! Plan 3 simplification. The clipping geometry is a fixed square in
+//! The clipping geometry is a fixed square in
 //! the plane, with no intersection against the camera frustum. The
 //! orthographic-bounding-box and perspective-near-plane intersection
-//! paths land in Plan 5+ once the camera has enough state to drive
-//! them. Filled translucent rendering (the typical "plane" look in
-//! Manim-style scenes) is deferred to Plan 6's `FillPipeline`.
+//! paths are not implemented. Filled translucent rendering (the typical
+//! "plane" look in Manim-style scenes) is not implemented either.
 //!
 //! Bitmask convention. PGA3 planes are grade-1 elements with basis
 //! `e1 = 0b0001`, `e2 = 0b0010`, `e3 = 0b0100`, `e0 = 0b1000`. The
@@ -33,9 +32,8 @@ use rotorlab_ga::pga3::shapes;
 /// A drawable plane rendered as a four-edge wireframe quad.
 ///
 /// The quad is the square of side `2 * view_extent` centred at the
-/// plane's closest point to the world origin. Plan 3 ships the
-/// wireframe path only; the filled translucent variant is deferred to
-/// Plan 6's `FillPipeline`.
+/// plane's closest point to the world origin. Only the
+/// wireframe path exists; there is no filled translucent variant.
 #[derive(Copy, Clone, Debug)]
 pub struct Plane {
     /// The PGA3 plane (grade-1 vector with components on `e1`, `e2`,
@@ -70,14 +68,14 @@ impl Plane {
     /// `(-u, -v)`, `(+u, -v)`, `(+u, +v)`, `(-u, +v)` so that
     /// connecting consecutive corners yields a closed quad.
     ///
-    /// Plan 3 ships orthographic-only with a fixed view extent; the
-    /// orthographic bounding-box and perspective near-frustum-plane
-    /// paths land in Plan 5+.
+    /// Only orthographic projection with a fixed view extent is
+    /// supported; the orthographic bounding-box and perspective
+    /// near-frustum-plane paths are not implemented.
     ///
     /// Degenerate input (a plane with zero Euclidean normal) falls
     /// back to the xy-plane at the origin so that the returned corners
-    /// remain well defined; Plan 5 will surface this case as a
-    /// `Result` once plane construction can plausibly fail.
+    /// remain well defined. A `Result` would surface this case if plane
+    /// construction could plausibly fail.
     pub fn corners(&self) -> [[f32; 3]; 4] {
         let a = self.plane.e_1;
         let b = self.plane.e_2;
@@ -172,8 +170,7 @@ impl Drawable for Plane {
         }
         // Inflate by the screen-pixel stroke thickness, treated as a
         // world-unit half-extent. Same approximation as `Point` and
-        // `Line`; Plan 5+ replaces this with proper screen-space
-        // bounds.
+        // `Line`; proper screen-space bounds are not implemented.
         let t = self.stroke.thickness;
         Aabb {
             min: [min[0] - t, min[1] - t, min[2] - t],

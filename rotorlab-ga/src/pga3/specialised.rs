@@ -1,6 +1,6 @@
 //! Specialised hot-path methods on the named-field PGA3 [`shapes::Motor`].
 //!
-//! Stage 9 wires the named-field shape structs in [`super::shapes`] to
+//! This module wires the named-field shape structs in [`super::shapes`] to
 //! the dense [`Multivector<Pga3>`] sandwich / compose / SLERP routines
 //! through a small set of ergonomic shape-to-shape methods on
 //! [`shapes::Motor`]. Every method takes shape-struct inputs, pushes
@@ -17,11 +17,11 @@
 //! That dust is round-off; the hot-path extraction reads the
 //! support blades directly and silently drops everything else. The
 //! strict [`TryFrom`] remains the validated round-trip surface (see the
-//! Stage 8 round-trip tests).
+//! round-trip tests).
 //!
 //! # Why "specialised" today is a delegated wrapper
 //!
-//! The Stage 9 deliverable is the shape-to-shape API itself: callers
+//! The shape-to-shape API itself is the deliverable: callers
 //! gain a type-safe [`shapes::Motor::apply_to_point`],
 //! [`shapes::Motor::apply_to_line`], etc., without having to round-trip
 //! through [`Multivector<Pga3>`] manually. The bodies below delegate to
@@ -191,7 +191,7 @@ impl shapes::Motor {
     /// geodesic, parameterised by `alpha` in `[0, 1]`.
     ///
     /// At `alpha == 0` the result is `self`; at `alpha == 1` the result
-    /// is `target`. The implementation matches Stage 3's rotor SLERP
+    /// is `target`. The implementation matches the rotor SLERP
     /// (see [`crate::motor::Motor::interpolate`]); pure-rotor inputs
     /// produce pure-rotor outputs, and motors with translator
     /// content yield a rotor-only approximation until full screw-motor

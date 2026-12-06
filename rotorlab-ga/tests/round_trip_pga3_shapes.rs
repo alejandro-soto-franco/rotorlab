@@ -1,4 +1,4 @@
-//! Stage 8 integration tests for the [`rotorlab_ga::pga3::bridge`]
+//! Integration tests for the [`rotorlab_ga::pga3::bridge`]
 //! layer.
 //!
 //! Three properties are checked for each of the seven PGA3 shape

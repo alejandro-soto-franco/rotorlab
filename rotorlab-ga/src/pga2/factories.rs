@@ -4,8 +4,7 @@
 //! These are the legacy "dense" surface: each newtype wraps a full
 //! [`Multivector<Pga2>`] and pays the cost of all 8 blades even when
 //! only a handful are non-zero. The named-field optimisation layer
-//! lives in [`crate::pga2::shapes`] (Stage 11 backport from PGA3
-//! Stage 7); the bridge between the two representations lives in
+//! lives in [`crate::pga2::shapes`]; the bridge between the two representations lives in
 //! [`crate::pga2::bridge`].
 
 use super::algebra::Pga2;

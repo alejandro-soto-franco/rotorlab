@@ -54,6 +54,6 @@ void main() {
     // same way the point disk fades |uv| -> 1.
     v_quad_uv = vec2(at_b ? 1.0 : 0.0, side);
     // Reciprocal half-thickness, plumbed for future fragment effects (dash
-    // patterns, arrowheads). Unused by line.frag in Plan 3.
+    // patterns, arrowheads). Unused by line.frag.
     v_aa_width = (in_thickness > 0.0) ? (2.0 / in_thickness) : 0.0;
 }

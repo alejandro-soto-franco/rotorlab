@@ -11,11 +11,11 @@
 //! bit-ascending convention is preserved here for consistency with PGA2
 //! and PGA3.
 //!
-//! PGA4 represents 4D Euclidean geometry. Stage 6 supplies only the
+//! PGA4 represents 4D Euclidean geometry. The module supplies only the
 //! algebra implementation, the compile-time Cayley tables, and enough
 //! convenience to build [`Rotor<Pga4>`] / [`Translator<Pga4>`] for SLERP
 //! tests. Geometric primitive newtypes (Point / Line / Plane / Volume)
-//! are deferred to Stage 11; users of PGA4 work directly with
+//! are not implemented; users of PGA4 work directly with
 //! [`Multivector<Pga4>`].
 
 use crate::algebra::Algebra;
@@ -164,7 +164,7 @@ mod tests {
 
     #[test]
     fn pga4_signature() {
-        // Stage-6 smoke: trait constants must match the PGA4 spec.
+        // Smoke test: trait constants must match the PGA4 definition.
         assert_eq!(Pga4::SIGNATURE, (4, 0, 1));
         assert_eq!(Pga4::DIM, 5);
         assert_eq!(Pga4::N_BLADES, 32);

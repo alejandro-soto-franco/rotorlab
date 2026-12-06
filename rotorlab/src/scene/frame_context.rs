@@ -7,9 +7,7 @@
 //! descriptor pool, and a pair of mutable instance accumulators that
 //! drawables push into.
 //!
-//! Plan 3 Task 12. Tasks 5 / 7 / 8 left `record` as a no-op shell that
-//! only ran the geometry-to-instance conversion for its side effect;
-//! Task 12 wires real recording by giving every drawable somewhere to
+//! Every drawable has a place to
 //! deposit its [`PointInstance`] / [`LineInstance`] payloads. The
 //! [`Scene::render_with`](crate::scene::Scene::render_with) frame loop drains the accumulators each
 //! frame, uploads them to the per-scene
@@ -36,7 +34,7 @@ pub struct FrameContext<'a> {
     /// The scene-owned pipeline cache; drawables fetch their
     /// pipeline through `pipelines.get_or_create(...)`.
     pub pipelines: &'a PipelineCache,
-    /// The scene-owned descriptor pool; unused in Plan 3 but plumbed
+    /// The scene-owned descriptor pool; currently unused but plumbed
     /// for future drawables that need uniform-buffer or
     /// sampled-image sets.
     pub descriptor_pool: &'a DescriptorPool,

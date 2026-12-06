@@ -271,9 +271,7 @@ impl FrameRecorder {
     /// render pass simply clears the colour attachment to `clear_color`
     /// and the engine copies the result to the staging buffer.
     ///
-    /// This is the path used by Plan 3 Task 2's `Scene::render` for a
-    /// zero-drawable timeline. Real drawables land in Plan 3 Tasks 4
-    /// through 8.
+    /// `Scene::render` uses this path for a zero-drawable timeline.
     pub fn clear_only(
         &self,
         render_pass: &RenderPass,
@@ -440,7 +438,7 @@ impl FrameRecorder {
     /// and fragment stages. Viewport and scissor are bound dynamically
     /// to the full framebuffer size.
     ///
-    /// Plan 3 Task 12. Mirrors [`render_triangle`](Self::render_triangle)
+    /// Mirrors [`render_triangle`](Self::render_triangle)
     /// and [`clear_only`](Self::clear_only); only the bind-and-draw
     /// section differs.
     ///

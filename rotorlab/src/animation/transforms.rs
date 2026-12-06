@@ -1,7 +1,7 @@
 //! Stock transform animations: [`Translate`], [`Rotate`], [`Transform`].
 //!
-//! Plan 3 Task 11 ships these three animations alongside the four
-//! [capability traits](crate::object::capability) they consume.
+//! These three animations consume the four
+//! [capability traits](crate::object::capability).
 //!
 //! - [`Translate`] additively translates a [`Translatable`] target by a
 //!   total `delta` over its run time. Each frame applies the
@@ -171,9 +171,9 @@ impl Animation for Rotate<'_> {
 /// cumulative-alpha tracking is required: the final motor at
 /// `alpha = 1.0` equals `to` exactly.
 ///
-/// Plan 3 ships rotor-only SLERP; if `from` or `to` have translator
+/// Only rotor SLERP is implemented; if `from` or `to` have translator
 /// content, the result is a rotor-only approximation. Translator and
-/// screw-motor SLERP land in a future release.
+/// screw-motor SLERP are not implemented.
 pub struct Transform<'a> {
     /// Target drawable. Borrowed mutably for the lifetime of the
     /// animation so the timeline can drive it in place. The `Send`

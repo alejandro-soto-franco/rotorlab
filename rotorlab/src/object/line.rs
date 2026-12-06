@@ -5,21 +5,19 @@
 //! Each [`Line`] has two PGA3 endpoints and a [`Stroke`].
 //! [`Drawable::record`] converts the line into a
 //! [`LineInstance`] ready for
-//! upload to the pipeline's instance buffer. The actual command-buffer
-//! recording is wired in Plan 3 Tasks 11-12 once
-//! [`FrameContext`] exposes an
-//! instance-buffer staging API; Task 7 ships the geometry-to-GPU
-//! conversion only.
+//! upload to the pipeline's instance buffer. Recording pushes the
+//! instance into [`FrameContext`]'s per-frame accumulator; the frame loop
+//! issues the bind and draw.
 //!
-//! Plan 3 ships two constructors:
+//! Two constructors exist:
 //! - [`Line::new`] takes two explicit PGA3 endpoints (the primary
 //!   path).
 //! - [`Line::from_pga`] takes a PGA3 line bivector plus a `view_extent`
 //!   and returns the segment of length `2 * view_extent` centred at
-//!   the line's closest point to the origin. Plan 3 simplifies the
-//!   general case to lines through the origin (moment vanishes);
-//!   Plan 5+ extends to general-position lines and a true bounding
-//!   sphere intersection.
+//!   the line's closest point to the origin. The general case is
+//!   simplified to lines through the origin (moment vanishes);
+//!   general-position lines and a true bounding sphere intersection
+//!   are not implemented.
 
 use crate::camera::Camera;
 use crate::object::capability::{HasOpacity, Rotatable, Translatable};
@@ -34,9 +32,8 @@ use rotorlab_ga::pga3::{self, Line as PgaLine, shapes};
 /// The Aabb returned by [`Drawable::bounds`] approximates the
 /// screen-pixel stroke thickness as a world-unit half-extent on each
 /// axis. This is technically wrong (mixing world and pixel units), but
-/// Plan 3 does not use `bounds()` for culling, only auto-framing, so
-/// the approximation is fine until Plan 5 introduces proper
-/// screen-space bounds.
+/// `bounds()` serves auto-framing only and is not used for culling, so
+/// the approximation suffices until proper screen-space bounds exist.
 #[derive(Copy, Clone, Debug)]
 pub struct Line {
     /// First endpoint in world space (PGA3 trivector).
@@ -65,16 +62,15 @@ impl Line {
     /// `d = (+get(e23), +get(e13), +get(e12))`, with bitmasks
     /// `0b0110`, `0b0101`, `0b0011`.
     ///
-    /// **Plan 3 simplification.** Plan 3 only renders lines through
-    /// the origin, where the Plücker moment `m = (e01, e02, e03)`
+    /// **Simplification.** Only lines through
+    /// the origin render, where the Plücker moment `m = (e01, e02, e03)`
     /// vanishes and the closest point to the origin is the origin
     /// itself. The implementation therefore ignores the moment part
     /// and returns the segment `[-d̂ * view_extent, +d̂ * view_extent]`.
-    /// **Plan 5+ follow-up:** extract the closest point via
+    /// A fuller version would extract the closest point via
     /// `(m × d) / |d|^2` (using the moment bitmasks `e01 = 0b1001`,
     /// `e02 = 0b1010`, `e03 = 0b1100`) and intersect with the camera
-    /// frustum's bounding sphere. A fixed
-    /// `view_extent` is not walked.
+    /// frustum's bounding sphere.
     ///
     /// Returns a stroke styled with [`Stroke::default_white`]; callers
     /// who need a different stroke construct via [`Line::new`] or
@@ -82,8 +78,8 @@ impl Line {
     ///
     /// Degenerate input (a bivector with zero Euclidean direction part)
     /// falls back to the x-axis direction so that the returned segment
-    /// is still well-defined; Plan 5 will surface this case as a
-    /// `Result` once line construction can plausibly fail.
+    /// is still well-defined. A `Result` would surface this case if line
+    /// construction could plausibly fail.
     pub fn from_pga(line: pga3::Line, view_extent: f32) -> Self {
         let dx = line.0.get(0b0110);
         let dy = line.0.get(0b0101);
@@ -121,7 +117,7 @@ impl Line {
 
 impl Drawable for Line {
     fn record(&self, ctx: &mut FrameContext<'_>, _camera: &Camera) {
-        // Plan 3 Task 12: push one LineInstance into the per-frame
+        // Push one LineInstance into the per-frame
         // accumulator on `FrameContext`. The Scene::render_with frame
         // loop drains the accumulator each frame, uploads it to the
         // per-scene LineInstanceBuffer, and issues the bind + draw.

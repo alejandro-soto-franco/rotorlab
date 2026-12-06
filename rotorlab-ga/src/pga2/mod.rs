@@ -20,15 +20,14 @@
 //! - [`shapes`]: named-field shape structs that store only the
 //!   non-zero blades for each geometric primitive. The dense
 //!   newtypes in [`factories`] remain the reference oracle; the
-//!   shape structs are an optimisation layer (Stage 11 backport
-//!   from PGA3 Stage 7).
+//!   shape structs are an optimisation layer.
 //! - [`bridge`]: round-trip conversions between the named-field
 //!   shape structs in [`shapes`] and the dense
 //!   [`crate::multivector::Multivector<Pga2>`]. Re-exports
 //!   [`crate::pga3::BridgeError`] as [`BridgeError`] so the engine can
 //!   share a single error type across PGA2 and PGA3 surfaces.
 //! - [`specialised`]: shape-to-shape methods on
-//!   [`shapes::Motor`] mirroring the PGA3 Stage 9 surface, scaled to
+//!   [`shapes::Motor`] mirroring the PGA3 surface, scaled to
 //!   the 2D primitive set (no plane in 2D).
 
 pub mod algebra;
@@ -50,7 +49,7 @@ mod tests {
 
     #[test]
     fn pga2_signature() {
-        // Stage-5 smoke: trait constants must match the PGA2 spec.
+        // Smoke test: trait constants must match the PGA2 definition.
         assert_eq!(Pga2::SIGNATURE, (2, 0, 1));
         assert_eq!(Pga2::DIM, 3);
         assert_eq!(Pga2::N_BLADES, 8);

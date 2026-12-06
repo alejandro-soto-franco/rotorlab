@@ -17,7 +17,7 @@
 //!
 //! # Custom AnimateField
 //!
-//! The Plan 3 Task 11 stock animations (`Translate`, `Rotate`,
+//! The stock animations (`Translate`, `Rotate`,
 //! `Transform`, `FadeIn`, `FadeOut`) hold `&mut dyn Translatable`,
 //! `&mut dyn Rotatable`, etc. for the lifetime of the [`Scene`]. The
 //! [`Timeline`] therefore borrows the drawable, which prevents the
@@ -30,10 +30,10 @@
 //! owns another; mutation is via `lock()`. Drawables are rebuilt
 //! fresh from the state each frame.
 //!
-//! Plan 3 Task 11's stock animations remain in the library for use
+//! The stock animations remain in the library for use
 //! cases where the caller has a single drawable and animates it
-//! once without also reading it from a render closure. A future plan
-//! will refactor [`Animation`] to use a callback / handle model that
+//! once without also reading it from a render closure. The [`Animation`]
+//! trait may later move to a callback / handle model that
 //! does not require static `&mut` borrows.
 //!
 //! [`AnimateField`]: AnimateField
@@ -125,7 +125,7 @@ fn main() {
 
     let state = Arc::new(Mutex::new(DemoState::default()));
 
-    // Phase 1, 0 to 5 s: fade in.
+    // 0 to 5 s: fade in.
     scene.play([Box::new(AnimateField {
         target: state.clone(),
         update: |s, a| s.fade = a,
@@ -133,7 +133,7 @@ fn main() {
         rate: RateFunc::Smootherstep,
     }) as Box<dyn Animation + 'static>]);
 
-    // Phase 2, 5 to 15 s: one full revolution around the z axis.
+    // 5 to 15 s: one full revolution around the z axis.
     scene.play([Box::new(AnimateField {
         target: state.clone(),
         update: |s, a| s.rotation_z = a * std::f32::consts::TAU,
@@ -141,7 +141,7 @@ fn main() {
         rate: RateFunc::Linear,
     }) as Box<dyn Animation + 'static>]);
 
-    // Phase 3, 15 to 25 s: one full revolution around the oblique
+    // 15 to 25 s: one full revolution around the oblique
     // axis. The z rotation stays parked at 2*pi (which is
     // visually identical to 0) so the geometry transitions smoothly.
     scene.play([Box::new(AnimateField {
@@ -151,7 +151,7 @@ fn main() {
         rate: RateFunc::Linear,
     }) as Box<dyn Animation + 'static>]);
 
-    // Phase 4, 25 to 30 s: fade out.
+    // 25 to 30 s: fade out.
     scene.play([Box::new(AnimateField {
         target: state.clone(),
         update: |s, a| s.fade = 1.0 - a,
@@ -220,9 +220,9 @@ fn main() {
             // explicitly via the same `combined` rotor so the
             // wireframe rotates with the rest of the scene. The
             // plane bivector itself is not rotated; only its
-            // expanded corners are. Plan 5+ will rotate the plane
-            // bivector directly via the motor sandwich and let the
-            // wireframe expansion happen in the rotated frame.
+            // expanded corners are. Rotating the plane
+            // bivector directly via the motor sandwich and expanding the
+            // wireframe in the rotated frame is not implemented.
             let plane = Plane::new(
                 xy_plane_pga(),
                 1.5,

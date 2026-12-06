@@ -5,9 +5,8 @@
 //! [`Scene::render`](crate::scene::Scene) by calling
 //! [`Drawable::record`] with a [`FrameContext`] (the command buffer +
 //! pipeline cache + descriptor pool) and the active
-//! [`Camera`]. Plan 3 ships only the trait and
-//! its bounds type; the drawables (point, line, plane) follow in
-//! Plan 3 Tasks 5, 7, and 8.
+//! [`Camera`]. This module defines the trait and
+//! its bounds type; the drawables (point, line, plane) are in sibling modules.
 
 use crate::camera::Camera;
 use crate::scene::FrameContext;
@@ -105,7 +104,7 @@ mod tests {
     use super::*;
 
     /// Trivial drawable used to prove the trait surface compiles.
-    /// The body of `record` is empty because Plan 3 Task 3 has no
+    /// The body of `record` is empty because the test has no
     /// real Vulkan-backed `FrameContext` to drive; the test is that
     /// the call signature compiles end to end.
     struct DummyDrawable {

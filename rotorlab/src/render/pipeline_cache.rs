@@ -1,6 +1,6 @@
 //! Cache of compiled pipelines keyed by drawable kind.
 //!
-//! Plan 3 Task 3 fills in the lazy-construction store. A
+//! A lazy-construction store. A
 //! [`PipelineCache`] holds at most one [`Arc<dyn Pipeline>`] per
 //! [`PipelineId`]; calling [`PipelineCache::get_or_create`] for a fresh
 //! id invokes the supplied factory and caches the result, while a
@@ -33,16 +33,16 @@ use crate::render::pipelines::Pipeline;
 
 /// Identifier for a cached pipeline.
 ///
-/// Plan 3 ships only [`PipelineId::Point`] and [`PipelineId::Line`].
-/// Future drawables (filled triangle, shaded mesh, textured glyph)
-/// extend this enum as they land.
+/// Only [`PipelineId::Point`] and [`PipelineId::Line`] exist.
+/// Further drawables (filled triangle, shaded mesh, textured glyph)
+/// would extend this enum.
 #[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
 pub enum PipelineId {
     /// Pipeline used by [`crate::object::Drawable`] implementations
-    /// that render points (instanced billboard quads in Plan 3).
+    /// that render points (instanced billboard quads).
     Point,
     /// Pipeline used by drawables that render thick lines
-    /// (screen-space-thickness rectangles in Plan 3).
+    /// (screen-space-thickness rectangles).
     Line,
 }
 

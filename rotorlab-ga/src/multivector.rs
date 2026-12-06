@@ -374,7 +374,7 @@ mod tests {
 
     #[test]
     fn geometric_works_via_generic_path() {
-        // Acceptance test for Stage 2: calling the fully generic
+        // Calling the fully generic
         // `Multivector::<Pga3>::geometric` (no Pga3-specific dispatch) must
         // produce the same result as the existing geometric_product_e1_times_e2
         // case. This prevents accidentally re-introducing a

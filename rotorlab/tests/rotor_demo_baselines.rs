@@ -1,10 +1,9 @@
-//! Visual regression harness for the 30-second `rotor_demo` example
-//! (Plan 3 Task 13).
+//! Visual regression harness for the 30-second `rotor_demo` example.
 //!
 //! ## Reduced scope
 //!
-//! The full lavapipe-pixel-perfect baseline comparison the spec
-//! sketches requires committed PNG baselines that are heavy to
+//! A full lavapipe-pixel-perfect baseline comparison
+//! requires committed PNG baselines that are heavy to
 //! regenerate cleanly across hosts. This harness ships the test
 //! framework now and supports the byte-compare path the moment
 //! baselines land in `tests/baselines/rotor_demo_frame_*.png`.
@@ -13,7 +12,7 @@
 //!
 //! 1. Reproduces the [`rotor_demo`](../../examples/rotor_demo.rs) scene
 //!    config and animation schedule. The demo body is duplicated
-//!    verbatim (Option B in the Task 13 plan); the example file is the
+//!    verbatim; the example file is the
 //!    canonical copy and any divergence here would be caught on the
 //!    next baseline regen.
 //! 2. Renders the demo as
@@ -22,7 +21,7 @@
 //!    smoke check stays fast; `ROTORLAB_TEST_LAVAPIPE=1` switches to the
 //!    full `1920x1080` for pixel-perfect comparison against committed
 //!    baselines.
-//! 3. Asserts each of the five spec-pinned frame indices (`60`, `600`,
+//! 3. Asserts each of the five canonical frame indices (`60`, `600`,
 //!    `900`, `1500`, `1740`) decodes as a valid PNG with the configured
 //!    resolution.
 //! 4. When `ROTORLAB_TEST_LAVAPIPE=1` is set and the matching baseline
@@ -42,8 +41,7 @@
 //! ## Skip semantics
 //!
 //! If [`Scene::new`] fails (typically: no Vulkan loader / no usable
-//! GPU) every test prints a `skip:` line and returns `Ok`. Per the
-//! Plan 3 convention this matches the other integration tests.
+//! GPU) every test prints a `skip:` line and returns `Ok`. This matches the other integration tests.
 
 use rotorlab::animation::{Animation, RateFunc};
 use rotorlab::camera::{Camera, Projection};
@@ -54,7 +52,7 @@ use rotorlab_ga::pga3::{self, Pga3, shapes};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, OnceLock};
 
-/// Frame indices the spec pins as canonical. Each gets a dedicated
+/// Canonical frame indices. Each gets a dedicated
 /// `#[test]` plus is included in the bundle test.
 const FRAME_INDICES: &[u32] = &[60, 600, 900, 1500, 1740];
 
@@ -235,7 +233,7 @@ fn run_demo_once() -> RenderState {
 
     let state = Arc::new(Mutex::new(DemoState::default()));
 
-    // Phase 1, 0 to 5 s: fade in.
+    // 0 to 5 s: fade in.
     scene.play([Box::new(AnimateField {
         target: state.clone(),
         update: |s, a| s.fade = a,
@@ -243,7 +241,7 @@ fn run_demo_once() -> RenderState {
         rate: RateFunc::Smootherstep,
     }) as Box<dyn Animation + 'static>]);
 
-    // Phase 2, 5 to 15 s: full revolution around z.
+    // 5 to 15 s: full revolution around z.
     scene.play([Box::new(AnimateField {
         target: state.clone(),
         update: |s, a| s.rotation_z = a * std::f32::consts::TAU,
@@ -251,7 +249,7 @@ fn run_demo_once() -> RenderState {
         rate: RateFunc::Linear,
     }) as Box<dyn Animation + 'static>]);
 
-    // Phase 3, 15 to 25 s: full revolution around the oblique axis.
+    // 15 to 25 s: full revolution around the oblique axis.
     scene.play([Box::new(AnimateField {
         target: state.clone(),
         update: |s, a| s.rotation_oblique = a * std::f32::consts::TAU,
@@ -259,7 +257,7 @@ fn run_demo_once() -> RenderState {
         rate: RateFunc::Linear,
     }) as Box<dyn Animation + 'static>]);
 
-    // Phase 4, 25 to 30 s: fade out.
+    // 25 to 30 s: fade out.
     scene.play([Box::new(AnimateField {
         target: state.clone(),
         update: |s, a| s.fade = 1.0 - a,
@@ -387,7 +385,7 @@ fn check_frame(path: &Path, frame_index: u32, expected_resolution: (u32, u32)) {
     }
 }
 
-/// Single-frame entry point shared by the five spec-named tests.
+/// Single-frame entry point shared by the five single-frame tests.
 fn check_single_frame(frame_index: u32) {
     let state = shared_render();
     let (path, _frames, resolution) = match state {
@@ -423,7 +421,7 @@ fn rotor_demo_emits_all_named_frames_as_valid_pngs() {
     };
     // The demo schedules 5 + 10 + 10 + 5 = 30 seconds at 60 fps, which
     // is 1800 in-loop frames. We require at least 1740 (the highest
-    // index the spec asks us to inspect) so a future shortened demo
+    // inspected index) so a future shortened demo
     // does not silently start dropping coverage.
     assert!(
         frames >= 1741,

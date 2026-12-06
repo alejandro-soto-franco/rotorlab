@@ -1,4 +1,4 @@
-//! Stage 3 acceptance: `Motor::interpolate` enumerates Euclidean bivector
+//! `Motor::interpolate` enumerates Euclidean bivector
 //! blades using `Algebra::NULL_MASK` and no hard-coded PGA3
 //! bitmasks. This file pins that behaviour against a synthetic Cl(3, 0, 0)
 //! algebra (no null vector, three Euclidean bivector planes).

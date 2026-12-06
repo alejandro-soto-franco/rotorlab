@@ -1,8 +1,7 @@
 //! Animation primitives: timeline, rate functions, stock animations.
 //!
-//! Plan 3 Task 9 introduces the [`Animation`] trait and the [`RateFunc`]
-//! easing-curve enum. Task 10 grows [`Timeline`] from its current stub into
-//! a real scheduler, and Task 11 ships the stock animation set
+//! The module defines the [`Animation`] trait, the [`RateFunc`]
+//! easing-curve enum, the [`Timeline`] scheduler and the stock animation set
 //! ([`Translate`], [`Rotate`], [`Transform`], [`FadeIn`], [`FadeOut`]).
 
 #[allow(clippy::module_inception)]

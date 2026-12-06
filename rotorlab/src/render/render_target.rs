@@ -195,7 +195,7 @@ impl HeadlessRenderTarget {
 
     /// Read back the image contents into a host buffer of length `width * height * 4`
     /// (BGRA bytes). Caller must ensure the image-to-buffer copy command has already
-    /// been submitted and completed (Task 10's FrameRecorder handles this).
+    /// been submitted and completed (the `FrameRecorder` handles this).
     pub fn read_to_host(&self, out: &mut [u8]) -> Result<(), RenderError> {
         let expected = (self.width as usize) * (self.height as usize) * 4;
         assert_eq!(

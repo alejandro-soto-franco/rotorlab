@@ -1,9 +1,9 @@
-//! Stage 11 parity tests for [`rotorlab_ga::pga2::specialised`].
+//! Parity tests for [`rotorlab_ga::pga2::specialised`].
 //!
 //! Each specialised method on the [`shapes::Motor`] surface is paired
 //! with the dense oracle (the [`crate::motor::Motor<Pga2>`] sandwich /
 //! compose / interpolate path) and asserted to agree component-wise on
-//! random inputs. Mirrors the PGA3 Stage 9 parity tests, scaled to the
+//! random inputs. Mirrors the PGA3 parity tests, scaled to the
 //! 2D primitive set (no plane row).
 //!
 //! The shape-struct API is currently a thin delegated wrapper, so on

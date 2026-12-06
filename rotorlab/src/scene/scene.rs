@@ -45,7 +45,7 @@ use crate::scene::descriptor_pool::DescriptorPool;
 use crate::scene::frame_context::FrameContext;
 
 /// Per-scene instance-buffer capacity for [`Point`](crate::object::Point)
-/// drawables. 1024 is comfortable for every Plan 3 demo and is well
+/// drawables. 1024 is comfortable for every demo and is well
 /// under the 16 MiB limit desktop GPUs offer for a single
 /// host-visible buffer.
 const POINT_INSTANCE_CAPACITY: u32 = 1024;
@@ -130,7 +130,7 @@ pub struct Scene<'anim> {
     render_pass: RenderPass,
     /// Per-scene descriptor pool. Plumbed through
     /// [`crate::scene::FrameContext`] for future drawables; not
-    /// allocated from in Plan 3.
+    /// allocated from.
     descriptor_pool: DescriptorPool,
     /// Cache of GPU pipelines keyed by drawable kind. Populated
     /// lazily by drawables during recording.
@@ -312,8 +312,8 @@ impl<'anim> Scene<'anim> {
         let mut line_instances = Vec::with_capacity(64);
 
         // Push-constant blocks rebuilt each frame. The view-proj is
-        // currently constant across frames (camera does not animate in
-        // Plan 3) but we recompute it per frame so future per-frame
+        // currently constant across frames (the camera does not animate)
+        // but we recompute it per frame so future per-frame
         // camera updates land naturally.
         let view_proj = self.camera.view_proj();
 

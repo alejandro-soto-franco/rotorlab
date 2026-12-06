@@ -1,6 +1,6 @@
 //! Capability traits exposed by drawables for use by stock animations.
 //!
-//! Plan 3 Task 11 introduces four small capability traits that let the
+//! Four small capability traits let the
 //! stock animation set ([`Translate`](crate::animation::Translate),
 //! [`Rotate`](crate::animation::Rotate),
 //! [`Transform`](crate::animation::Transform),
@@ -14,12 +14,12 @@
 //! - [`MotorBacked`] read/write the entire motor (used by `Transform`).
 //! - [`HasOpacity`] set the alpha channel (used by fade animations).
 //!
-//! Plan 3 implements `Translatable + Rotatable + HasOpacity` for
+//! `Translatable + Rotatable + HasOpacity` are implemented for
 //! [`Point`](crate::object::Point) and [`Line`](crate::object::Line),
 //! and `HasOpacity` for [`Plane`](crate::object::Plane). Translating
 //! and rotating planes requires manipulating the grade-1 vector
 //! representation under the dual sandwich, which is non-trivial and
-//! deferred to a later plan; the rotor demo (Task 12) only needs
+//! not yet implemented; the rotor demo only needs
 //! point and line support.
 
 use rotorlab_ga::pga3::Line as PgaLine;

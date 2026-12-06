@@ -1,4 +1,4 @@
-//! Stage 9 parity tests for [`rotorlab_ga::pga3::specialised`].
+//! Parity tests for [`rotorlab_ga::pga3::specialised`].
 //!
 //! Each specialised method on the [`shapes::Motor`] surface is paired
 //! with the dense oracle (the [`crate::motor::Motor<Pga3>`] sandwich /

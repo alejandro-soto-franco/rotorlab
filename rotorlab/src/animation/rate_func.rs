@@ -63,7 +63,7 @@ impl RateFunc {
     /// Apply this rate function to a normalised parameter `t`.
     ///
     /// Callers must clamp `t` to `[0, 1]` before invoking `apply`; the
-    /// `Timeline` driver (Plan 3 Task 10) is responsible for that
+    /// `Timeline` driver is responsible for that
     /// clamping. This routine performs no bounds checking and the formulas
     /// are not guaranteed to behave outside `[0, 1]`.
     pub fn apply(self, t: f32) -> f32 {

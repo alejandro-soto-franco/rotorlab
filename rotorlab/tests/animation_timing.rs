@@ -1,6 +1,6 @@
 //! Frame-count precision tests for the Timeline + Scene::render integration.
 //!
-//! Per Plan 3 Task 14 spec, required precision is plus-or-minus one frame.
+//! The required precision is plus-or-minus one frame.
 //! These tests pin the integration-level dispatch behaviour:
 //!
 //! 1. At fps 60 with run_time 1.0, the in-loop dispatches plus the
@@ -76,7 +76,7 @@ fn camera() -> Camera {
 
 /// At fps 60 with run_time 1.0, dispatch produces 60 in-loop calls plus
 /// one post-loop call at alpha 1.0 (61 total), and `finalize` fires
-/// exactly once. The plus-or-minus one tolerance allowed by the spec is
+/// exactly once. The plus-or-minus one tolerance is
 /// expressed here as the inclusive range `60..=61`; the actual count on
 /// this engine version is 61.
 #[test]
@@ -102,8 +102,7 @@ fn run_time_one_at_60_fps_emits_about_60_calls_finalize_once() {
     let observed = calls.lock().unwrap();
     let n = observed.len();
     // 60 in-loop dispatches at now = f/60 for f in 0..60, plus one
-    // trailing dispatch at now = total_run_time. Allow plus-or-minus one
-    // per spec.
+    // trailing dispatch at now = total_run_time. Allow plus-or-minus one.
     assert!(n == 60 || n == 61, "expected 60..=61 calls, got {n}");
     assert!(
         (observed[0] - 0.0).abs() < 1e-6,
@@ -229,7 +228,7 @@ fn two_animations_with_different_run_times_finalize_at_their_own_frame_indices()
 }
 
 /// `wait(0.5)` at fps 60 advances exactly 30 frames in the output
-/// stream. Tolerance plus-or-minus one per spec.
+/// stream. Tolerance plus-or-minus one.
 #[test]
 fn wait_half_second_at_60_fps_advances_30_frames() {
     let (config, _dir) = make_config(60);

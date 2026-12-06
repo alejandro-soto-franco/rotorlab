@@ -4,10 +4,9 @@
 //! Each [`Point`] has a PGA3 position, a [`Color`], and a
 //! screen-pixel radius. [`Drawable::record`] converts the point into a
 //! [`PointInstance`] ready for
-//! upload to the pipeline's instance buffer. The actual command-buffer
-//! recording (`cmd_bind_pipeline` + `cmd_draw`) is wired in Plan 3
-//! Tasks 11-12 once [`FrameContext`] exposes an instance-buffer staging
-//! API; Task 5 ships the geometry-to-GPU conversion only.
+//! upload to the pipeline's instance buffer. Recording pushes the
+//! instance into [`FrameContext`]'s per-frame accumulator; the frame loop
+//! issues `cmd_bind_pipeline` and `cmd_draw`.
 //!
 //! The `radius` field lives in screen-space pixels (constant size on
 //! screen regardless of camera distance), matching the Manim-style
@@ -26,10 +25,9 @@ use rotorlab_ga::pga3::{self, Line as PgaLine, shapes};
 ///
 /// The Aabb returned by [`Drawable::bounds`] approximates the
 /// screen-pixel radius as a world-unit half-extent on each axis. This
-/// is technically wrong (mixing world and pixel units), but Plan 3
-/// does not use `bounds()` for culling, only auto-framing, so the
-/// approximation is fine until Plan 5 introduces proper screen-space
-/// bounds.
+/// is technically wrong (mixing world and pixel units), but
+/// `bounds()` serves auto-framing only and is not used for culling, so the
+/// approximation suffices until proper screen-space bounds exist.
 #[derive(Copy, Clone, Debug)]
 pub struct Point {
     /// World-space position, stored as a PGA3 trivector.
@@ -72,7 +70,7 @@ impl Point {
 
 impl Drawable for Point {
     fn record(&self, ctx: &mut FrameContext<'_>, _camera: &Camera) {
-        // Plan 3 Task 12: push one PointInstance into the per-frame
+        // Push one PointInstance into the per-frame
         // accumulator on `FrameContext`. The Scene::render_with frame
         // loop drains the accumulator each frame, uploads it to the
         // per-scene PointInstanceBuffer, and issues the bind + draw.
@@ -152,8 +150,8 @@ mod tests {
     fn record_emits_one_instance() {
         // We cannot construct a real `FrameContext` without Vulkan, so
         // we exercise `to_instance` directly and assert on its shape.
-        // Tasks 11-12 will exercise the full `record` path with a live
-        // command buffer.
+        // The full `record` path needs a live command buffer and is
+        // not exercised here.
         let p = Point::new(shapes::Point::new(0.0, 0.0, 0.0), Color::BLUE, 1.0);
         let inst = p.to_instance();
         assert_eq!(inst.world_pos[3], 1.0);

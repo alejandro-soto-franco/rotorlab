@@ -1,7 +1,7 @@
 //! Camera and projection types for the rotorlab engine.
 //!
-//! The camera stores its pose as a PGA3 [`shapes::Motor`] (the
-//! named-field shape struct introduced in Stage 7) and a [`Projection`]
+//! The camera stores its pose as a PGA3 [`shapes::Motor`] (a
+//! named-field shape struct) and a [`Projection`]
 //! variant. The motor represents the camera-to-world transform:
 //! applying it to the canonical origin yields the world-space camera
 //! position, and applying it to the canonical forward direction yields

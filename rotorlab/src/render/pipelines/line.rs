@@ -13,9 +13,8 @@
 //! `viewport` size in pixels (the vertex shader needs the viewport to
 //! convert pixel thickness into clip-space offsets).
 //!
-//! Plan 3 Task 6. The PNG hash-compare baseline test the spec mentions
-//! (a 45-degree line rendering with the expected screen-space thickness)
-//! is deferred to Plan 3 Task 13 (visual regression baselines); the smoke
+//! There is no PNG hash-compare baseline test (a 45-degree line rendering
+//! with the expected screen-space thickness); the smoke
 //! tests in this file prove pipeline + instance buffer + push-constants
 //! compile and bind without Vulkan validation errors.
 
@@ -63,7 +62,7 @@ pub struct LineInstance {
 /// Total size is `64 + 8 + 8 = 80` bytes, well under Vulkan's
 /// minimum-required push-constant size of 128 bytes. Same shape as
 /// [`PointPushConstants`](crate::render::pipelines::PointPushConstants)
-/// without the per-frame `time` field (lines do not need it for Plan 3).
+/// without the per-frame `time` field (lines do not need it).
 #[repr(C)]
 #[derive(Copy, Clone, Pod, Zeroable, Debug)]
 pub struct LinePushConstants {
@@ -94,7 +93,7 @@ impl LinePipeline {
     ///
     /// Viewport and scissor are dynamic state: the caller binds them per
     /// command buffer via `cmd_set_viewport` / `cmd_set_scissor`. This
-    /// lets the same pipeline handle resolution changes in Plan 5+
+    /// lets the same pipeline handle resolution changes
     /// without a rebuild.
     pub fn new(device: Arc<Device>, render_pass: &RenderPass) -> Result<Self, RenderError> {
         // Step 1: build shader modules from pre-compiled SPIR-V.
@@ -287,8 +286,7 @@ impl Drop for LinePipeline {
 ///
 /// Allocated once for `capacity` instances. `upload` writes a slice into
 /// the buffer and updates `len` (which the caller uses as the
-/// `instance_count` argument to `vkCmdDraw`). Resizing is a Plan 5+
-/// optimisation; uploading more instances than `capacity` returns
+/// `instance_count` argument to `vkCmdDraw`). Resizing is not implemented; uploading more instances than `capacity` returns
 /// [`RenderError::OutOfMemory`].
 pub struct LineInstanceBuffer {
     /// Owning device.
@@ -454,12 +452,11 @@ fn find_memory_type(
 
 #[cfg(test)]
 mod tests {
-    // The PNG hash-compare baseline test the spec mentions (a 45-degree
-    // line rendering with the expected screen-space thickness) is deferred
-    // to Plan 3 Task 13 ("Visual regression baselines"). The smoke tests
+    // There is no PNG hash-compare baseline test (a 45-degree line rendering
+    // with the expected screen-space thickness). The smoke tests
     // here prove the pipeline + instance buffer + push constants compile
-    // and bind without Vulkan validation errors, which is most of the
-    // work; Task 13 will add pixel-level validation.
+    // and bind without Vulkan validation errors; they do no pixel-level
+    // validation.
 
     use super::*;
     use crate::render::{Device, Instance, RenderPass};

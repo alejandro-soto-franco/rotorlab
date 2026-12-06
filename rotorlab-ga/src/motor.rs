@@ -8,8 +8,8 @@
 //! component is zero, a [`Translator`] is a motor whose rotor component is
 //! the identity scalar.
 //!
-//! The Stage 3 generalisation parameterises [`Motor`], [`Rotor`], and
-//! [`Translator`] over `A: Algebra` so that the same SLERP / sandwich /
+//! [`Motor`], [`Rotor`], and
+//! [`Translator`] are parameterised over `A: Algebra` so that the same SLERP / sandwich /
 //! composition logic serves PGA3, future PGA2 / PGA4 modules, and synthetic
 //! algebras (see the `interpolate_generic` integration test). Hot-path
 //! per-algebra specialisations remain a separate stage.
@@ -97,7 +97,7 @@ impl<A: Algebra> Motor<A> {
 
     /// Interpolate between this motor and `target` along the geodesic.
     ///
-    /// Stage 3 ships rotor SLERP only: both motors are assumed to be pure
+    /// Only rotor SLERP is implemented: both motors are assumed to be pure
     /// rotors (no translator content on null-bearing blades). For pure
     /// rotors this is the standard quaternion-style spherical linear
     /// interpolation, packaged as `result = exp(alpha * log(target * ~self)) * self`.

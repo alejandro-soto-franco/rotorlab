@@ -17,7 +17,7 @@
 //!    indexing.
 //!
 //! Round-tripping with [`Multivector<Pga3>`] is the responsibility of
-//! the bridge layer landing in **Stage 8**; this module ships the
+//! the bridge layer in [`crate::pga3::bridge`]; this module defines the
 //! data layout only and deliberately exposes no `From` impls between
 //! shape structs and the dense newtype surface.
 //!
@@ -33,8 +33,8 @@
 ///
 /// Stores 4 of the 16 PGA3 blades. The dense oracle is
 /// [`crate::pga3::Point`]; the bridge to and from
-/// [`crate::multivector::Multivector<crate::pga3::Pga3>`] lands in
-/// Stage 8.
+/// [`crate::multivector::Multivector<crate::pga3::Pga3>`] is in
+/// [`crate::pga3::bridge`].
 #[repr(C)]
 #[derive(Copy, Clone, Default, Debug)]
 pub struct Point {
@@ -95,8 +95,8 @@ unsafe impl bytemuck::Pod for Point {}
 ///
 /// Stores 4 of the 16 PGA3 blades. The dense oracle is
 /// [`crate::pga3::Plane`]; the bridge to and from
-/// [`crate::multivector::Multivector<crate::pga3::Pga3>`] lands in
-/// Stage 8.
+/// [`crate::multivector::Multivector<crate::pga3::Pga3>`] is in
+/// [`crate::pga3::bridge`].
 #[repr(C)]
 #[derive(Copy, Clone, Default, Debug)]
 pub struct Plane {
@@ -128,8 +128,8 @@ unsafe impl bytemuck::Pod for Plane {}
 ///
 /// Stores 6 of the 16 PGA3 blades. The dense oracle is
 /// [`crate::pga3::Line`]; the bridge to and from
-/// [`crate::multivector::Multivector<crate::pga3::Pga3>`] lands in
-/// Stage 8.
+/// [`crate::multivector::Multivector<crate::pga3::Pga3>`] is in
+/// [`crate::pga3::bridge`].
 ///
 /// `Line` is the **geometric** newtype: it represents the join of two
 /// points (or the meet of two planes) as a projective 3-space line.
@@ -169,8 +169,8 @@ unsafe impl bytemuck::Pod for Line {}
 ///
 /// Stores 6 of the 16 PGA3 blades. The dense oracle is
 /// [`crate::pga3::Bivector`]; the bridge to and from
-/// [`crate::multivector::Multivector<crate::pga3::Pga3>`] lands in
-/// Stage 8.
+/// [`crate::multivector::Multivector<crate::pga3::Pga3>`] is in
+/// [`crate::pga3::bridge`].
 ///
 /// `Bivector` is the **algebraic** newtype, kept distinct from
 /// [`Line`] (the geometric newtype) even though the field layout is
@@ -210,8 +210,8 @@ unsafe impl bytemuck::Pod for Bivector {}
 ///
 /// Stores 4 of the 16 PGA3 blades. The dense oracle is
 /// [`crate::motor::Rotor<crate::pga3::Pga3>`]; the bridge to and from
-/// [`crate::multivector::Multivector<crate::pga3::Pga3>`] lands in
-/// Stage 8.
+/// [`crate::multivector::Multivector<crate::pga3::Pga3>`] is in
+/// [`crate::pga3::bridge`].
 ///
 /// A unit rotor satisfies `s^2 + e_12^2 + e_13^2 + e_23^2 = 1` and
 /// acts on points/lines/planes via the sandwich product `R x R~`.
@@ -245,8 +245,8 @@ unsafe impl bytemuck::Pod for Rotor {}
 ///
 /// Stores 4 of the 16 PGA3 blades. The dense oracle is
 /// [`crate::motor::Translator<crate::pga3::Pga3>`]; the bridge to and
-/// from [`crate::multivector::Multivector<crate::pga3::Pga3>`] lands
-/// in Stage 8.
+/// from [`crate::multivector::Multivector<crate::pga3::Pga3>`] is
+/// in [`crate::pga3::bridge`].
 ///
 /// Because the null-bivector generators square to zero, the
 /// exponential collapses to `exp(t * T) = 1 + t * T` and the scalar
@@ -282,8 +282,8 @@ unsafe impl bytemuck::Pod for Translator {}
 ///
 /// Stores 8 of the 16 PGA3 blades. The dense oracle is
 /// [`crate::motor::Motor<crate::pga3::Pga3>`]; the bridge to and from
-/// [`crate::multivector::Multivector<crate::pga3::Pga3>`] lands in
-/// Stage 8.
+/// [`crate::multivector::Multivector<crate::pga3::Pga3>`] is in
+/// [`crate::pga3::bridge`].
 ///
 /// A general motor is the composition of a [`Rotor`] and a
 /// [`Translator`] (`M = T R`); its even-grade structure includes the
