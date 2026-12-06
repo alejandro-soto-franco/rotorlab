@@ -3,16 +3,16 @@
 //! [`LinePipeline`](crate::render::pipelines::LinePipeline).
 //!
 //! Plan 3 Task 8 ships the wireframe-only path: the plane is clipped to
-//! a square of side `2 * view_extent` centered at the plane's closest
+//! a square of side `2 * view_extent` centred at the plane's closest
 //! point to the world origin, and rendered as four [`Line`] edges
 //! sharing a common [`Stroke`]. The four corners are computed by
 //! sweeping `view_extent` units along an in-plane orthonormal basis
 //! `(u, v)` derived from the plane normal.
 //!
 //! Plan 3 simplification. The clipping geometry is a fixed square in
-//! the plane, not a real intersection with the camera frustum. The
+//! the plane, with no intersection against the camera frustum. The
 //! orthographic-bounding-box and perspective-near-plane intersection
-//! paths land in Plan 5+ once the camera carries enough state to drive
+//! paths land in Plan 5+ once the camera has enough state to drive
 //! them. Filled translucent rendering (the typical "plane" look in
 //! Manim-style scenes) is deferred to Plan 6's `FillPipeline`.
 //!
@@ -32,7 +32,7 @@ use rotorlab_ga::pga3::shapes;
 
 /// A drawable plane rendered as a four-edge wireframe quad.
 ///
-/// The quad is the square of side `2 * view_extent` centered at the
+/// The quad is the square of side `2 * view_extent` centred at the
 /// plane's closest point to the world origin. Plan 3 ships the
 /// wireframe path only; the filled translucent variant is deferred to
 /// Plan 6's `FillPipeline`.
@@ -63,7 +63,7 @@ impl Plane {
     /// axis from the plane's closest point to the world origin.
     ///
     /// The in-plane basis `(u, v)` is built from the plane normal
-    /// `n = (a, b, c)` by Gram-Schmidt against a world-space reference
+    /// `n = (a, b, c)` by Gram–Schmidt against a world-space reference
     /// vector chosen to avoid colinearity with `n`: world-x when
     /// `|n.x| < 0.9` (i.e. the normal is not nearly x-aligned), world-y
     /// otherwise. The corners are returned in the cyclic order
@@ -96,7 +96,7 @@ impl Plane {
         let signed_dist = d * inv_len;
         let p0 = [nx * signed_dist, ny * signed_dist, nz * signed_dist];
 
-        // In-plane orthonormal basis (u, v) by Gram-Schmidt against a
+        // In-plane orthonormal basis (u, v) by Gram–Schmidt against a
         // world reference vector chosen to avoid colinearity with n.
         let (rx, ry, rz) = if nx.abs() < 0.9 {
             (1.0, 0.0, 0.0)
@@ -136,7 +136,7 @@ impl Plane {
     }
 
     /// Generate the four edge [`Line`]s that form the wireframe quad,
-    /// each carrying this plane's [`Stroke`].
+    /// each with this plane's [`Stroke`].
     ///
     /// Edges are produced in the same cyclic order as [`Plane::corners`],
     /// so the segments form a closed loop: `c0->c1`, `c1->c2`, `c2->c3`,

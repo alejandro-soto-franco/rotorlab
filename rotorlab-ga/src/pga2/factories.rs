@@ -43,7 +43,7 @@ pub struct Line(pub Multivector<Pga2>);
 
 /// Construct a Euclidean point at `(x, y)` in PGA2.
 ///
-/// In the e0-as-null convention, a normalized point is the bivector
+/// In the e0-as-null convention, a normalised point is the bivector
 /// `e_12 + x * e_02 + y * e_01`. Bitmask encoding (bit 0 = e1, bit 1 = e2,
 /// bit 2 = e0):
 ///   - `e_12 = 0b011` (bits e1, e2)
@@ -85,7 +85,7 @@ impl Point {
 /// Implements the regressive product `a ∨ b = J⁻¹(J(a) ∧ J(b))` using the
 /// Poincaré dual `J` ([`Multivector::dual`]) and its inverse, the left
 /// complement ([`Multivector::undual`]). The wedge of duals computes the
-/// meet in the dual algebra, then `undual` carries the result back.
+/// meet in the dual algebra, then `undual` returns the result.
 ///
 /// The intermediate result lives at grade 1 (a vector), where `J` and
 /// `J⁻¹` differ by a sign in 3-dimensional algebras, so the final

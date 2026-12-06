@@ -1,11 +1,11 @@
-// build_fixtures.cpp — emits ground-truth Cayley tables matching ganim's
+// build_fixtures.cpp: emits ground-truth Cayley tables matching ganim's
 // basis_blade_product_sign algorithm (sga.hpp:71-100).
 //
-// We reproduce the algorithm inline rather than calling ganim's function
-// because ganim's `basis_blade_product_sign<Scalar, blade1, blade2, N>` takes
-// blade values as compile-time template parameters; you cannot instantiate it
-// 256 times in a runtime for-loop. The cross-language fixture is for the
-// algorithm, not the symbol — both sides agreeing on numeric output is the
+// We reproduce the algorithm inline because
+// ganim's `basis_blade_product_sign<Scalar, blade1, blade2, N>` takes
+// blade values as compile-time template parameters; it cannot be instantiated
+// 256 times in a runtime for-loop. The cross-language fixture covers the
+// algorithm. Both sides agreeing on numeric output is the
 // correctness contract.
 //
 // Compile:  g++ -std=c++23 build_fixtures.cpp -o build_fixtures

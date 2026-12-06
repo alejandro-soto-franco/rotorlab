@@ -12,7 +12,7 @@
 //! * Right-handed world space.
 //! * Right-handed view space; camera looks down `-Z` in view space.
 //! * Vulkan clip space: `Y` axis points down on screen, `Z` lies in `[0, 1]`.
-//! * Y-flip is baked into [`Camera::proj_matrix`], not the viewport.
+//! * Y-flip is baked into [`Camera::proj_matrix`].
 //! * Matrices are row-major `[[f32; 4]; 4]`, indexed `m[row][col]`. Matrix
 //!   multiplication acts on column vectors as `M * v`.
 //!
@@ -88,12 +88,12 @@ pub struct Camera {
     pub motor: shapes::Motor,
     /// Projection mode.
     pub projection: Projection,
-    /// RGBA clear color used when this camera renders a frame.
+    /// RGBA clear colour used when this camera renders a frame.
     pub clear_color: [f32; 4],
 }
 
 impl Camera {
-    /// Build a camera that looks from `eye` toward `target` with a default
+    /// Build a camera that looks from `eye` towards `target` with a default
     /// perspective projection (`fov_y = π/3`, `aspect = 16/9`, `near = 0.1`,
     /// `far = 100`).
     ///
@@ -118,8 +118,8 @@ impl Camera {
         )
     }
 
-    /// Build a camera that looks from `eye` toward `target`, with the
-    /// world-space up direction `up` (need not be normalized; the
+    /// Build a camera that looks from `eye` towards `target`, with the
+    /// world-space up direction `up` (need not be normalised; the
     /// component perpendicular to `forward` is used) and the supplied
     /// projection.
     ///
@@ -592,9 +592,9 @@ mod tests {
 
     #[test]
     fn look_at_with_projection_uses_supplied_projection() {
-        // Pins that look_at_with_projection actually carries the supplied
-        // projection through to the constructed camera (rather than always
-        // defaulting to perspective).
+        // Pins that look_at_with_projection actually passes the supplied
+        // projection through to the constructed camera and does not always
+        // default to perspective.
         let eye = shapes::Point::new(2.0, 3.0, 5.0);
         let target = shapes::Point::new(0.0, 0.0, 0.0);
         let cam = Camera::look_at_with_projection(

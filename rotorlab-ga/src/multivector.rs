@@ -8,7 +8,7 @@ use core::marker::PhantomData;
 /// A multivector in algebra `A`.
 ///
 /// Stored as a flat `[Scalar; N_BLADES]` indexed by blade bitmask. The
-/// `PhantomData<A>` carries the algebra type at compile time without
+/// `PhantomData<A>` records the algebra type at compile time without
 /// affecting runtime size or alignment.
 ///
 /// # Example
@@ -377,7 +377,7 @@ mod tests {
         // Acceptance test for Stage 2: calling the fully generic
         // `Multivector::<Pga3>::geometric` (no Pga3-specific dispatch) must
         // produce the same result as the existing geometric_product_e1_times_e2
-        // case. This guards against accidentally re-introducing a
+        // case. This prevents accidentally re-introducing a
         // Pga3-specialised body that would defeat the trait abstraction.
         let mut e1: Multivector<Pga3> = Multivector::zero();
         e1.set(0b0001, 1.0);
@@ -508,7 +508,7 @@ mod tests {
 
     #[test]
     fn dual_of_e0_is_nonzero_grade_3() {
-        // The old metric-based dual returned zero here (regression guard).
+        // The old metric-based dual returned zero here (regression check).
         // The right complement gives J(e0) = -e1∧e2∧e3 (bitmask 0b0111).
         let mut e0: Multivector<Pga3> = Multivector::zero();
         e0.set(0b1000, 1.0);
@@ -523,7 +523,7 @@ mod tests {
 
     #[test]
     fn dual_of_every_basis_blade_is_a_basis_blade_with_unit_coefficient() {
-        // Regression guard: confirms no basis blade is silently zeroed.
+        // Regression check: confirms no basis blade is silently zeroed.
         for blade in 0..16 {
             let mut mv: Multivector<Pga3> = Multivector::zero();
             mv.set(blade, 1.0);

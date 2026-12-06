@@ -10,8 +10,7 @@
 //!
 //! The pool is sized for one descriptor set with a single
 //! uniform-buffer binding. Some drivers reject `max_sets = 0`, so we
-//! size it small but non-zero rather than attempting to create an
-//! empty pool.
+//! size it small and non-zero. An empty pool is never created.
 
 use std::sync::Arc;
 
@@ -27,7 +26,7 @@ use crate::render::Device;
 /// through [`FrameContext`](crate::scene::FrameContext) without
 /// changing the scene surface.
 pub struct DescriptorPool {
-    /// Owning device. Held as an `Arc` so the pool's [`Drop`] can
+    /// Owning device. Stored as an `Arc` so the pool's [`Drop`] can
     /// destroy the handle through a still-live `VkDevice`.
     pub device: Arc<Device>,
     /// The raw `VkDescriptorPool` handle.

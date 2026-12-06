@@ -171,7 +171,7 @@ impl Animation for Rotate<'_> {
 /// cumulative-alpha tracking is required: the final motor at
 /// `alpha = 1.0` equals `to` exactly.
 ///
-/// Plan 3 ships rotor-only SLERP; if `from` or `to` carry translator
+/// Plan 3 ships rotor-only SLERP; if `from` or `to` have translator
 /// content, the result is a rotor-only approximation. Translator and
 /// screw-motor SLERP land in a future release.
 pub struct Transform<'a> {

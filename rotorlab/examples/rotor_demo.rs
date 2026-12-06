@@ -15,7 +15,7 @@
 //! Vulkan + FFmpeg are present; if either is missing, `Scene::new`
 //! surfaces an error and `main` prints it without panicking.
 //!
-//! # Why custom AnimateField instead of the Task 11 stock set
+//! # Custom AnimateField
 //!
 //! The Plan 3 Task 11 stock animations (`Translate`, `Rotate`,
 //! `Transform`, `FadeIn`, `FadeOut`) hold `&mut dyn Translatable`,
@@ -26,12 +26,12 @@
 //!
 //! [`AnimateField`] sidesteps this by driving an
 //! `Arc<Mutex<DemoState>>` of plain animated scalars (fade, rotation
-//! angles). The custom animations hold one clone, the render closure
-//! holds another; mutation is via `lock()`. Drawables are rebuilt
+//! angles). The custom animations each own one clone, the render closure
+//! owns another; mutation is via `lock()`. Drawables are rebuilt
 //! fresh from the state each frame.
 //!
 //! Plan 3 Task 11's stock animations remain in the library for use
-//! cases where the caller holds a single drawable and animates it
+//! cases where the caller has a single drawable and animates it
 //! once without also reading it from a render closure. A future plan
 //! will refactor [`Animation`] to use a callback / handle model that
 //! does not require static `&mut` borrows.
@@ -184,7 +184,7 @@ fn main() {
                 combined.apply_to_point(&p)
             };
 
-            // Three axis points at unit positions, colored by axis.
+            // Three axis points at unit positions, coloured by axis.
             // Disk radius is in screen pixels; 14 reads cleanly at
             // 1080p.
             let p_x = Point::new(pt([1.0, 0.0, 0.0]), Color::rgba(1.0, 0.3, 0.3, alpha), 14.0);
@@ -196,7 +196,7 @@ fn main() {
 
             // Three axis lines from the origin to each point. Stroke
             // is a slightly desaturated version of the matching
-            // point color.
+            // point colour.
             let l_x = Line::new(
                 pt([0.0, 0.0, 0.0]),
                 pt([1.0, 0.0, 0.0]),

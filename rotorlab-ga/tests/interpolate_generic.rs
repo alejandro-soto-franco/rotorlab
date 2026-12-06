@@ -1,5 +1,5 @@
 //! Stage 3 acceptance: `Motor::interpolate` enumerates Euclidean bivector
-//! blades using `Algebra::NULL_MASK` rather than the hard-coded PGA3
+//! blades using `Algebra::NULL_MASK` and no hard-coded PGA3
 //! bitmasks. This file pins that behaviour against a synthetic Cl(3, 0, 0)
 //! algebra (no null vector, three Euclidean bivector planes).
 //!
@@ -123,7 +123,7 @@ fn cl3_interpolate_xz_plane_half_is_quarter_rotation() {
     // but in PGA3 it sat alongside two other grade-2 Euclidean blades.
     // This test fails to take the e13 contribution unless `interpolate`
     // enumerates blades by `count_ones() == 2 && (b & NULL_MASK) == 0`
-    // rather than hard-coding the three PGA3 indices.
+    // with no hard-coded PGA3 indices.
     //
     // Sign locked in 2026-05-10 against Cl3 Cayley with `[+1, +1, +1]`
     // metric and PGA3-parity bit ordering: the z-component lands at
@@ -183,9 +183,9 @@ fn cl3_interpolate_at_zero_returns_self() {
 
 #[test]
 fn cl3_interpolate_equal_rotors_is_self() {
-    // Numerical-identity guard: when from == to the relative-rotor
+    // Numerical-identity check: when from == to the relative-rotor
     // bivector vanishes and the early-out path must fire, returning a
-    // copy of `from` rather than producing NaNs from the `0/0` divide.
+    // copy of `from` and avoid NaNs from the `0/0` divide.
     let from = cl3_rotor(E23, 0.7);
     let r = from.interpolate(&from, 0.4);
     let xyz_from = rotate_vec(&from, 0.0, 1.0, 0.0);

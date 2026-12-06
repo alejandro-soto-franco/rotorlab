@@ -14,11 +14,11 @@
 //! # Why bypass [`TryFrom`]?
 //!
 //! The strict bridge in [`super::bridge`] rejects a multivector when any
-//! blade outside the target shape's support carries a coefficient larger
+//! blade outside the target shape's support has a coefficient larger
 //! than a scaled `f32::EPSILON`. The motor sandwich on a unit motor
 //! preserves grade in exact arithmetic, but in `f32` the result of
-//! `M * X * ~M` can carry sub-tolerance dust on out-of-shape blades.
-//! That dust is round-off, not signal; the hot-path extraction reads the
+//! `M * X * ~M` can contain sub-tolerance dust on out-of-shape blades.
+//! That dust is round-off; the hot-path extraction reads the
 //! support blades directly and silently drops everything else. The
 //! strict [`TryFrom`] remains the validated round-trip surface (see the
 //! Stage 11 round-trip tests).
@@ -94,7 +94,7 @@ impl shapes::Motor {
     /// Today this method is a delegated wrapper around the dense oracle;
     /// the gain is API ergonomics (type-safe shape-to-shape calls). A
     /// future optimisation pass may replace the body with a hand-derived
-    /// closed-form expression in the named fields, guarded by the parity
+    /// closed-form expression in the named fields, checked by the parity
     /// tests in `tests/parity_pga2_specialised.rs`.
     pub fn apply_to_point(&self, p: &shapes::Point) -> shapes::Point {
         let m_dense: Multivector<Pga2> = (*self).into();
@@ -115,7 +115,7 @@ impl shapes::Motor {
     /// Today this method is a delegated wrapper around the dense oracle;
     /// the gain is API ergonomics (type-safe shape-to-shape calls). A
     /// future optimisation pass may replace the body with a hand-derived
-    /// closed-form expression in the named fields, guarded by the parity
+    /// closed-form expression in the named fields, checked by the parity
     /// tests in `tests/parity_pga2_specialised.rs`.
     pub fn apply_to_line(&self, l: &shapes::Line) -> shapes::Line {
         let m_dense: Multivector<Pga2> = (*self).into();
@@ -124,7 +124,7 @@ impl shapes::Motor {
         extract_line(&result)
     }
 
-    /// Compose two motors: `(self . compose(other))(x) == self(other(x))`
+    /// Compose two motors: `(self.compose(other))(x) == self(other(x))`
     /// for any shape `x`.
     ///
     /// Realised as the geometric product `self * other` through the
@@ -135,7 +135,7 @@ impl shapes::Motor {
     /// Today this method is a delegated wrapper around the dense oracle;
     /// the gain is API ergonomics (type-safe shape-to-shape calls). A
     /// future optimisation pass may replace the body with a hand-derived
-    /// closed-form expression in the named fields, guarded by the parity
+    /// closed-form expression in the named fields, checked by the parity
     /// tests in `tests/parity_pga2_specialised.rs`.
     pub fn compose(&self, other: &shapes::Motor) -> shapes::Motor {
         let self_dense: Multivector<Pga2> = (*self).into();
@@ -150,14 +150,14 @@ impl shapes::Motor {
     /// At `alpha == 0` the result is `self`; at `alpha == 1` the result
     /// is `target`. The implementation matches Stage 3's rotor SLERP
     /// (see [`crate::motor::Motor::interpolate`]); pure-rotor inputs
-    /// produce pure-rotor outputs, and motors carrying translator
+    /// produce pure-rotor outputs, and motors with translator
     /// content yield a rotor-only approximation until full screw-motor
     /// SLERP lands in a later release.
     ///
     /// Today this method is a delegated wrapper around the dense oracle;
     /// the gain is API ergonomics (type-safe shape-to-shape calls). A
     /// future optimisation pass may replace the body with a hand-derived
-    /// closed-form expression in the named fields, guarded by the parity
+    /// closed-form expression in the named fields, checked by the parity
     /// tests in `tests/parity_pga2_specialised.rs`.
     pub fn interpolate(&self, target: &shapes::Motor, alpha: f32) -> shapes::Motor {
         let self_dense: Multivector<Pga2> = (*self).into();

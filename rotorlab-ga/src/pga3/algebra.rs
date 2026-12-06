@@ -46,7 +46,7 @@ impl Algebra for Pga3 {
 /// The PGA3 Cayley table: `[i][j] = (sign, result_blade)` for `e_i * e_j`,
 /// where `e_k` denotes the basis blade with bitmask `k`.
 ///
-/// Materialized at compile time from the const-fn `blade_product_sign`.
+/// Materialised at compile time from the const-fn `blade_product_sign`.
 pub const PGA3_CAYLEY: [[(i8, u64); 16]; 16] = pga3_cayley_table();
 
 /// Flat row-major version of [`PGA3_CAYLEY`], length `16 * 16 = 256`.

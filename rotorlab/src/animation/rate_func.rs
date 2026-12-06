@@ -50,11 +50,11 @@ pub enum RateFunc {
     /// Monotone, `f(0) = 0`, `f(1) = 1`. Acceleration at the end.
     RushFrom,
     /// Symmetric "go, hold, come back" curve. Returns `0` at both endpoints,
-    /// rises to `1.0` by `t = 1/3`, holds the plateau through `t = 2/3`, then
+    /// rises to `1.0` by `t = 1/3`, stays on the plateau through `t = 2/3`, then
     /// falls back to `0`. Useful for momentary highlight animations.
     ThereAndBackWithPause,
     /// User-supplied easing function. Stored as a function pointer
-    /// (`fn(f32) -> f32`), not a closure with captures, so [`RateFunc`]
+    /// (`fn(f32) -> f32`) with no closure captures, so [`RateFunc`]
     /// stays `Copy` and `Send`.
     Custom(fn(f32) -> f32),
 }

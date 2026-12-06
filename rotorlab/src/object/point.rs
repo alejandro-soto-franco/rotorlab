@@ -1,7 +1,7 @@
 //! The [`Point`] drawable: a single GA point rendered as a billboard
 //! disk via the [`PointPipeline`](crate::render::pipelines::PointPipeline).
 //!
-//! Each [`Point`] carries a PGA3 position, a [`Color`], and a
+//! Each [`Point`] has a PGA3 position, a [`Color`], and a
 //! screen-pixel radius. [`Drawable::record`] converts the point into a
 //! [`PointInstance`] ready for
 //! upload to the pipeline's instance buffer. The actual command-buffer
@@ -21,7 +21,7 @@ use crate::render::pipelines::PointInstance;
 use crate::scene::FrameContext;
 use rotorlab_ga::pga3::{self, Line as PgaLine, shapes};
 
-/// A drawable point: a GA position, a linear-sRGB color, and a
+/// A drawable point: a GA position, a linear-sRGB colour, and a
 /// screen-pixel disk radius.
 ///
 /// The Aabb returned by [`Drawable::bounds`] approximates the
@@ -34,7 +34,7 @@ use rotorlab_ga::pga3::{self, Line as PgaLine, shapes};
 pub struct Point {
     /// World-space position, stored as a PGA3 trivector.
     pub position: shapes::Point,
-    /// Disk color (linear sRGB). Alpha is multiplied by the disk's
+    /// Disk colour (linear sRGB). Alpha is multiplied by the disk's
     /// edge-antialiasing factor in the fragment shader.
     pub color: Color,
     /// Disk radius in screen-space pixels.
@@ -42,7 +42,7 @@ pub struct Point {
 }
 
 impl Point {
-    /// Construct a point with the supplied position, color, and
+    /// Construct a point with the supplied position, colour, and
     /// screen-pixel radius.
     pub fn new(position: shapes::Point, color: Color, radius: f32) -> Self {
         Self {

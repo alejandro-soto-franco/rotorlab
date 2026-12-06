@@ -46,7 +46,7 @@ impl Algebra for Pga2 {
 /// The PGA2 Cayley table: `[i][j] = (sign, result_blade)` for `e_i * e_j`,
 /// where `e_k` denotes the basis blade with bitmask `k`.
 ///
-/// Materialized at compile time from the const-fn `blade_product_sign`.
+/// Materialised at compile time from the const-fn `blade_product_sign`.
 pub const PGA2_CAYLEY: [[(i8, u64); 8]; 8] = pga2_cayley_table();
 
 /// Flat row-major version of [`PGA2_CAYLEY`], length `8 * 8 = 64`.

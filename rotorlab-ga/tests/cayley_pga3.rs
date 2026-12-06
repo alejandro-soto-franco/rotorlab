@@ -165,7 +165,7 @@ fn line_through_self_is_zero() {
 
 #[test]
 fn line_through_is_antisymmetric() {
-    // line_through(q, p) = -line_through(p, q) — the join is alternating.
+    // line_through(q, p) = -line_through(p, q); the join is alternating.
     let p = pga3::point(1.0, 2.0, 3.0);
     let q = pga3::point(-1.0, 0.5, 2.0);
     let pq = pga3::line_through(p, q);
@@ -275,7 +275,7 @@ fn plane_through_offset_xy_plane_has_e0_offset() {
     // The plane (e123 + ... + z·e012) ∧ (a·e1+b·e2+c·e3+d·e0) vanishes iff
     // ax + by + cz = d in this crate's plane-based convention. So z = 1
     // corresponds to the multivector `e3 + e0` (up to a global sign), i.e.
-    // the e3 and e0 coefficients carry the *same* sign and equal magnitude.
+    // the e3 and e0 coefficients have the *same* sign and equal magnitude.
     let p = pga3::point(0.0, 0.0, 1.0);
     let q = pga3::point(1.0, 0.0, 1.0);
     let r = pga3::point(0.0, 1.0, 1.0);
@@ -307,7 +307,7 @@ fn point_on_plane(point: &pga3::Point, plane: &pga3::Plane) -> bool {
 
 #[test]
 fn incidence_each_point_lies_on_plane_through_those_points() {
-    // The strongest geometric correctness check: every point used to build
+    // The strongest geometric correctness check is that every point used to build
     // a plane must lie on that plane.
     let triples = [
         ((0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0)),

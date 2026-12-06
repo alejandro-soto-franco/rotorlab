@@ -1,5 +1,5 @@
 //! TrianglePipeline: a hello-world graphics pipeline that renders one tricolor
-//! triangle to the headless render target's color attachment.
+//! triangle to the headless render target's colour attachment.
 
 use crate::error::RenderError;
 use crate::render::device::Device;
@@ -10,13 +10,13 @@ use bytemuck::{Pod, Zeroable};
 use std::mem;
 use std::sync::Arc;
 
-/// One vertex of the triangle: 2D position + RGB color.
+/// One vertex of the triangle: 2D position + RGB colour.
 #[repr(C)]
 #[derive(Copy, Clone, Pod, Zeroable)]
 pub struct TriangleVertex {
     /// 2D clip-space position.
     pub pos: [f32; 2],
-    /// Linear RGB color.
+    /// Linear RGB colour.
     pub color: [f32; 3],
 }
 
@@ -81,8 +81,8 @@ impl TrianglePipeline {
             .binding(0)
             .stride(mem::size_of::<TriangleVertex>() as u32)
             .input_rate(vk::VertexInputRate::VERTEX)];
-        // Attribute 0: pos  — R32G32_SFLOAT,    offset 0
-        // Attribute 1: color — R32G32B32_SFLOAT, offset 8 (2 * 4 bytes)
+        // Attribute 0: pos: R32G32_SFLOAT,    offset 0
+        // Attribute 1: colour: R32G32B32_SFLOAT, offset 8 (2 * 4 bytes)
         let attrs = [
             vk::VertexInputAttributeDescription::default()
                 .location(0)
@@ -99,12 +99,12 @@ impl TrianglePipeline {
             .vertex_binding_descriptions(&bindings)
             .vertex_attribute_descriptions(&attrs);
 
-        // Step 4: input assembly — triangle list, no primitive restart.
+        // Step 4: input assembly: triangle list, no primitive restart.
         let input_assembly_state = vk::PipelineInputAssemblyStateCreateInfo::default()
             .topology(vk::PrimitiveTopology::TRIANGLE_LIST)
             .primitive_restart_enable(false);
 
-        // Step 5: viewport state — one full-frame viewport + matching scissor.
+        // Step 5: viewport state: one full-frame viewport + matching scissor.
         let viewport = vk::Viewport {
             x: 0.0,
             y: 0.0,
@@ -123,7 +123,7 @@ impl TrianglePipeline {
             .viewports(&viewports)
             .scissors(&scissors);
 
-        // Step 6: rasterization — fill, no culling, CCW front face, no depth bias.
+        // Step 6: rasterisation: fill, no culling, CCW front face, no depth bias.
         let rasterization_state = vk::PipelineRasterizationStateCreateInfo::default()
             .depth_clamp_enable(false)
             .rasterizer_discard_enable(false)
@@ -133,12 +133,12 @@ impl TrianglePipeline {
             .depth_bias_enable(false)
             .line_width(1.0);
 
-        // Step 7: multisample — 1 sample, no sample shading.
+        // Step 7: multisample: 1 sample, no sample shading.
         let multisample_state = vk::PipelineMultisampleStateCreateInfo::default()
             .rasterization_samples(vk::SampleCountFlags::TYPE_1)
             .sample_shading_enable(false);
 
-        // Step 8: color blend attachment — standard alpha blend, write all channels.
+        // Step 8: colour blend attachment: standard alpha blend, write all channels.
         let blend_attachment = vk::PipelineColorBlendAttachmentState::default()
             .blend_enable(true)
             .src_color_blend_factor(vk::BlendFactor::SRC_ALPHA)
@@ -154,13 +154,13 @@ impl TrianglePipeline {
                     | vk::ColorComponentFlags::A,
             );
 
-        // Step 9: color blend state — no logic op, one attachment.
+        // Step 9: colour blend state: no logic op, one attachment.
         let blend_attachments = [blend_attachment];
         let color_blend_state = vk::PipelineColorBlendStateCreateInfo::default()
             .logic_op_enable(false)
             .attachments(&blend_attachments);
 
-        // Step 10: pipeline layout — no descriptor set layouts, no push constants.
+        // Step 10: pipeline layout: no descriptor set layouts, no push constants.
         let layout_info = vk::PipelineLayoutCreateInfo::default();
         // Safety: `device.raw` is a valid VkDevice; `layout_info` is fully
         // populated with empty descriptor / push-constant arrays. The returned
@@ -195,7 +195,7 @@ impl TrianglePipeline {
         .next()
         .ok_or(RenderError::Vulkan(vk::Result::ERROR_INITIALIZATION_FAILED))?;
 
-        // Step 13: destroy the shader modules — no longer needed after pipeline
+        // Step 13: destroy the shader modules, which the pipeline no longer needs after
         // creation; leaving them alive would leak device memory.
         // Safety: `vert_module` and `frag_module` are valid VkShaderModule
         // handles that have not been used for any other purpose since creation,

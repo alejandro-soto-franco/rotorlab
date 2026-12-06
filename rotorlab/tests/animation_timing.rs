@@ -1,7 +1,7 @@
 //! Frame-count precision tests for the Timeline + Scene::render integration.
 //!
 //! Per Plan 3 Task 14 spec, required precision is plus-or-minus one frame.
-//! These tests pin the integration-level dispatch behavior:
+//! These tests pin the integration-level dispatch behaviour:
 //!
 //! 1. At fps 60 with run_time 1.0, the in-loop dispatches plus the
 //!    post-loop trailing dispatch produce 61 interpolate calls (60 in-loop
@@ -65,7 +65,7 @@ fn make_config(fps: u32) -> (SceneConfig, tempfile::TempDir) {
 
 /// Default camera reused across the timing tests. Looks down -z at the
 /// origin; the actual framing does not matter because the tests inspect
-/// alpha traces, not pixels.
+/// alpha traces.
 fn camera() -> Camera {
     Camera::look_at(
         shapes::Point::new(0.0, 0.0, 5.0),
@@ -290,7 +290,7 @@ fn smootherstep_rate_func_produces_non_uniform_alpha_trace() {
 
     let observed = calls.lock().unwrap();
     // Need at least 16 calls to inspect index 15. The expected post-
-    // dispatch count is 61 (60 in-loop + 1 trailing); guard anyway.
+    // dispatch count is 61 (60 in-loop + 1 trailing); asserted anyway.
     assert!(
         observed.len() >= 16,
         "expected at least 16 alpha samples, got {}",

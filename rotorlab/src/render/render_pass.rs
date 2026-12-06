@@ -1,11 +1,11 @@
-//! VkRenderPass for color-only headless rendering.
+//! VkRenderPass for colour-only headless rendering.
 
 use crate::error::RenderError;
 use crate::render::device::Device;
 use ash::vk;
 use std::sync::Arc;
 
-/// A render pass with one color attachment.
+/// A render pass with one colour attachment.
 ///
 /// Format: B8G8R8A8_UNORM; load op CLEAR; store op STORE; final layout TRANSFER_SRC_OPTIMAL
 /// (so the next command-buffer step can copy out of it without a layout transition barrier).
@@ -19,7 +19,7 @@ pub struct RenderPass {
 impl RenderPass {
     /// Create a render pass matching the headless target's format + usage.
     pub fn new(device: Arc<Device>) -> Result<Self, RenderError> {
-        // Step 1: one color attachment — BGRA8_UNORM, CLEAR on load, STORE on
+        // Step 1: one colour attachment: BGRA8_UNORM, CLEAR on load, STORE on
         // store, transitions from UNDEFINED to TRANSFER_SRC_OPTIMAL so the
         // caller can issue vkCmdCopyImageToBuffer immediately after the pass
         // without inserting an explicit pipeline barrier.
@@ -33,7 +33,7 @@ impl RenderPass {
             .initial_layout(vk::ImageLayout::UNDEFINED)
             .final_layout(vk::ImageLayout::TRANSFER_SRC_OPTIMAL);
 
-        // Step 2: reference the single attachment as a color attachment during
+        // Step 2: reference the single attachment as a colour attachment during
         // the subpass. COLOR_ATTACHMENT_OPTIMAL is the required layout while
         // the subpass is executing fragment writes.
         let color_ref = vk::AttachmentReference::default()
@@ -44,13 +44,13 @@ impl RenderPass {
         // subsequent RenderPassCreateInfo call.
         let color_refs = [color_ref];
 
-        // Step 3: a single graphics subpass that writes to the color attachment.
+        // Step 3: a single graphics subpass that writes to the colour attachment.
         let subpass_desc = vk::SubpassDescription::default()
             .pipeline_bind_point(vk::PipelineBindPoint::GRAPHICS)
             .color_attachments(&color_refs);
 
         // Step 4: subpass dependency from the implicit external subpass.
-        // Ensures that color writes are visible before the pass begins outputting
+        // Ensures that colour writes are visible before the pass begins outputting
         // to the attachment (covers multi-frame or multi-pass cases).
         let dependency = vk::SubpassDependency::default()
             .src_subpass(vk::SUBPASS_EXTERNAL)

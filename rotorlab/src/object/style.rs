@@ -3,12 +3,12 @@
 //! Plan 3 Task 5 introduces [`Color`], a linear-space RGBA value used by
 //! the [`Point`](crate::object::Point) drawable and (Task 7) the
 //! [`Line`](crate::object::Line) drawable. Plan 3 Task 7 adds
-//! [`Stroke`], the line-styling primitive carried by `Line` (and, in
+//! [`Stroke`], the line-styling primitive of `Line` (and, in
 //! Task 8, by the wireframe edges of `Plane`).
 
-/// Linear-space RGBA color with `f32` components.
+/// Linear-space RGBA colour with `f32` components.
 ///
-/// Components live in `[0, 1]` for in-gamut colors but the type does
+/// Components live in `[0, 1]` for in-gamut colours but the type does
 /// not enforce that range; HDR / wide-gamut workflows can store
 /// out-of-range values and rely on the pipeline to tone-map. Alpha is
 /// straight (not premultiplied); the point pipeline multiplies the
@@ -69,17 +69,17 @@ impl Color {
         a: 1.0,
     };
 
-    /// Build a color from explicit RGBA components.
+    /// Build a colour from explicit RGBA components.
     pub fn rgba(r: f32, g: f32, b: f32, a: f32) -> Self {
         Color { r, g, b, a }
     }
 
-    /// Build an opaque color from explicit RGB components (alpha = 1).
+    /// Build an opaque colour from explicit RGB components (alpha = 1).
     pub fn rgb(r: f32, g: f32, b: f32) -> Self {
         Color { r, g, b, a: 1.0 }
     }
 
-    /// Pack the color into a `[r, g, b, a]` array suitable for
+    /// Pack the colour into a `[r, g, b, a]` array suitable for
     /// uploading to a GPU instance buffer.
     pub fn to_array(&self) -> [f32; 4] {
         [self.r, self.g, self.b, self.a]
@@ -95,14 +95,14 @@ impl Color {
 /// regardless of camera distance or projection.
 #[derive(Copy, Clone, Debug)]
 pub struct Stroke {
-    /// Stroke color (linear sRGB).
+    /// Stroke colour (linear sRGB).
     pub color: Color,
     /// Stroke thickness in screen-space pixels.
     pub thickness: f32,
 }
 
 impl Stroke {
-    /// Construct a stroke from an explicit color and screen-pixel
+    /// Construct a stroke from an explicit colour and screen-pixel
     /// thickness.
     pub const fn new(color: Color, thickness: f32) -> Self {
         Self { color, thickness }

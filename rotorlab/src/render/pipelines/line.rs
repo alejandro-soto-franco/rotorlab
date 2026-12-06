@@ -3,13 +3,13 @@
 //! (perpendicular to the line) is constant in screen-space pixels.
 //!
 //! Each instance is one [`LineInstance`] (two world-space endpoints, RGBA
-//! color, screen-pixel thickness). The vertex shader projects both
+//! colour, screen-pixel thickness). The vertex shader projects both
 //! endpoints to clip space, computes a screen-space perpendicular normal,
 //! and expands the segment into a four-vertex `TRIANGLE_STRIP` quad whose
 //! corners are emitted from `gl_VertexIndex` (no per-vertex buffer is
 //! bound; the only buffer is the instance buffer at binding 0).
 //!
-//! Push constants carry the camera `view_proj` matrix and the framebuffer
+//! Push constants contain the camera `view_proj` matrix and the framebuffer
 //! `viewport` size in pixels (the vertex shader needs the viewport to
 //! convert pixel thickness into clip-space offsets).
 //!
@@ -29,7 +29,7 @@ use std::mem;
 use std::sync::Arc;
 
 /// One instance of a line segment: two homogeneous world-space endpoints,
-/// linear RGBA color, and a thickness in screen-space pixels.
+/// linear RGBA colour, and a thickness in screen-space pixels.
 ///
 /// Thickness is in **screen-space pixels** (matches the `radius` semantic
 /// on [`PointInstance`](crate::render::pipelines::PointInstance)): a line
@@ -49,7 +49,7 @@ pub struct LineInstance {
     pub a: [f32; 4],
     /// Endpoint B in world space (homogeneous, `w = 1.0` for finite points).
     pub b: [f32; 4],
-    /// Linear-space RGBA color. Alpha is multiplied by the rectangle's
+    /// Linear-space RGBA colour. Alpha is multiplied by the rectangle's
     /// edge antialiasing alpha in the fragment shader.
     pub color: [f32; 4],
     /// Line thickness in **screen-space pixels** (constant on screen).
@@ -124,7 +124,7 @@ impl LinePipeline {
             .input_rate(vk::VertexInputRate::INSTANCE)];
         // Attribute 0: a         (R32G32B32A32_SFLOAT, offset  0).
         // Attribute 1: b         (R32G32B32A32_SFLOAT, offset 16).
-        // Attribute 2: color     (R32G32B32A32_SFLOAT, offset 32).
+        // Attribute 2: colour     (R32G32B32A32_SFLOAT, offset 32).
         // Attribute 3: thickness (R32_SFLOAT,          offset 48).
         let attrs = [
             vk::VertexInputAttributeDescription::default()
@@ -165,7 +165,7 @@ impl LinePipeline {
             .viewport_count(1)
             .scissor_count(1);
 
-        // Step 6: rasterization. Fill, no culling (the quad is always
+        // Step 6: rasterisation. Fill, no culling (the quad is always
         // front-facing in screen space), CCW front face, no depth bias.
         let rasterization_state = vk::PipelineRasterizationStateCreateInfo::default()
             .depth_clamp_enable(false)
@@ -181,7 +181,7 @@ impl LinePipeline {
             .rasterization_samples(vk::SampleCountFlags::TYPE_1)
             .sample_shading_enable(false);
 
-        // Step 8: color blend attachment. Standard alpha blend (matches
+        // Step 8: colour blend attachment. Standard alpha blend (matches
         // Triangle/Point) so the rectangle's antialiased edge composites
         // smoothly against the framebuffer.
         let blend_attachment = vk::PipelineColorBlendAttachmentState::default()
@@ -199,7 +199,7 @@ impl LinePipeline {
                     | vk::ColorComponentFlags::A,
             );
 
-        // Step 9: color blend state. No logic op, one attachment.
+        // Step 9: colour blend state. No logic op, one attachment.
         let blend_attachments = [blend_attachment];
         let color_blend_state = vk::PipelineColorBlendStateCreateInfo::default()
             .logic_op_enable(false)
@@ -391,7 +391,7 @@ impl LineInstanceBuffer {
         // Step 1: map the memory.
         // Safety: `self.memory` is a valid HOST_VISIBLE | HOST_COHERENT
         // allocation; offset 0 + WHOLE_SIZE covers the full allocation;
-        // no other thread holds a concurrent mapping.
+        // no other thread has a concurrent mapping.
         let mapped = unsafe {
             self.device
                 .raw
@@ -472,7 +472,7 @@ mod tests {
 
     #[test]
     fn line_instance_size_is_sixty_four() {
-        // 16 (a) + 16 (b) + 16 (color) + 4 (thickness) + 12 (_pad) = 64.
+        // 16 (a) + 16 (b) + 16 (colour) + 4 (thickness) + 12 (_pad) = 64.
         assert_eq!(std::mem::size_of::<LineInstance>(), 64);
     }
 

@@ -1,12 +1,12 @@
 //! PointPipeline: an instanced billboard-quad pipeline that renders each
 //! point as a screen-space-sized antialiased filled disk.
 //!
-//! Each instance is one [`PointInstance`] (world-space position, RGBA color,
+//! Each instance is one [`PointInstance`] (world-space position, RGBA colour,
 //! screen-pixel radius). The pipeline emits a `TRIANGLE_STRIP` of four
 //! vertices per instance using `gl_VertexIndex` (no vertex buffer for the
 //! corners is bound; the only buffer is the instance buffer at binding 0).
 //!
-//! Push constants carry the camera `view_proj` matrix, a per-frame `time`,
+//! Push constants contain the camera `view_proj` matrix, a per-frame `time`,
 //! and the framebuffer `viewport` size in pixels (the vertex shader needs
 //! the viewport size to convert pixel radii into clip-space offsets).
 //!
@@ -25,7 +25,7 @@ use std::mem;
 use std::sync::Arc;
 
 /// One instance of a point: homogeneous world-space position, linear RGBA
-/// color, and a radius in screen-space pixels.
+/// colour, and a radius in screen-space pixels.
 ///
 /// Radius is in **screen-space pixels**: a point with `radius = 8.0` always
 /// covers an 8-pixel-radius disk on screen, regardless of how far the point
@@ -44,7 +44,7 @@ use std::sync::Arc;
 pub struct PointInstance {
     /// Homogeneous world-space position. `w = 1.0` for finite points.
     pub world_pos: [f32; 4],
-    /// Linear-space RGBA color. Alpha is multiplied by the disk's edge
+    /// Linear-space RGBA colour. Alpha is multiplied by the disk's edge
     /// antialiasing alpha in the fragment shader.
     pub color: [f32; 4],
     /// Disk radius in **screen-space pixels** (constant size on screen).
@@ -118,7 +118,7 @@ impl PointPipeline {
             .stride(mem::size_of::<PointInstance>() as u32)
             .input_rate(vk::VertexInputRate::INSTANCE)];
         // Attribute 0: world_pos (R32G32B32A32_SFLOAT, offset 0).
-        // Attribute 1: color     (R32G32B32A32_SFLOAT, offset 16).
+        // Attribute 1: colour     (R32G32B32A32_SFLOAT, offset 16).
         // Attribute 2: radius    (R32_SFLOAT,          offset 32).
         let attrs = [
             vk::VertexInputAttributeDescription::default()
@@ -154,7 +154,7 @@ impl PointPipeline {
             .viewport_count(1)
             .scissor_count(1);
 
-        // Step 6: rasterization. Fill, no culling (the quad is always
+        // Step 6: rasterisation. Fill, no culling (the quad is always
         // front-facing in screen space), CCW front face, no depth bias.
         let rasterization_state = vk::PipelineRasterizationStateCreateInfo::default()
             .depth_clamp_enable(false)
@@ -170,7 +170,7 @@ impl PointPipeline {
             .rasterization_samples(vk::SampleCountFlags::TYPE_1)
             .sample_shading_enable(false);
 
-        // Step 8: color blend attachment. Standard alpha blend (matches
+        // Step 8: colour blend attachment. Standard alpha blend (matches
         // TrianglePipeline) so the disk's antialiased edge composites
         // smoothly against the framebuffer.
         let blend_attachment = vk::PipelineColorBlendAttachmentState::default()
@@ -188,7 +188,7 @@ impl PointPipeline {
                     | vk::ColorComponentFlags::A,
             );
 
-        // Step 9: color blend state. No logic op, one attachment.
+        // Step 9: colour blend state. No logic op, one attachment.
         let blend_attachments = [blend_attachment];
         let color_blend_state = vk::PipelineColorBlendStateCreateInfo::default()
             .logic_op_enable(false)
@@ -379,7 +379,7 @@ impl PointInstanceBuffer {
         // Step 1: map the memory.
         // Safety: `self.memory` is a valid HOST_VISIBLE | HOST_COHERENT
         // allocation; offset 0 + WHOLE_SIZE covers the full allocation;
-        // no other thread holds a concurrent mapping.
+        // no other thread has a concurrent mapping.
         let mapped = unsafe {
             self.device
                 .raw
@@ -458,7 +458,7 @@ mod tests {
 
     #[test]
     fn point_instance_size_is_forty_eight() {
-        // 16 (world_pos) + 16 (color) + 4 (radius) + 12 (_pad) = 48.
+        // 16 (world_pos) + 16 (colour) + 4 (radius) + 12 (_pad) = 48.
         assert_eq!(std::mem::size_of::<PointInstance>(), 48);
     }
 

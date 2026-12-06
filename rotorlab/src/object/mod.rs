@@ -1,7 +1,7 @@
 //! Drawable objects rendered by a [`Scene`](crate::scene::Scene).
 //!
 //! Plan 3 Task 3 introduces the [`Drawable`] trait and the [`Aabb`]
-//! bounds type. Plan 3 Task 5 adds the first concrete drawable
+//! bounds type. Plan 3 Task 5 adds the first drawable
 //! ([`Point`]) and the [`Color`] visual-style primitive. Plan 3
 //! Task 7 adds the [`Line`] drawable and the [`Stroke`] styling
 //! primitive. Plan 3 Task 8 adds the [`Plane`] wireframe drawable.

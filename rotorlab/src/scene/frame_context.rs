@@ -2,7 +2,7 @@
 //!
 //! [`FrameContext`] is a borrowed bundle assembled inside
 //! [`Scene::render_with`](crate::scene::Scene::render_with) and passed to every
-//! [`Drawable::record`](crate::object::Drawable::record). It carries
+//! [`Drawable::record`](crate::object::Drawable::record). It has
 //! the active command buffer, the scene's pipeline cache, the scene's
 //! descriptor pool, and a pair of mutable instance accumulators that
 //! drawables push into.

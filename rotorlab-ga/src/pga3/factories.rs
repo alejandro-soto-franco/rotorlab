@@ -29,7 +29,7 @@ pub struct Plane(pub Multivector<Pga3>);
 
 /// Construct a Euclidean point at `(x, y, z)` in PGA3.
 ///
-/// In the e0-as-null convention, a normalized point is the trivector
+/// In the e0-as-null convention, a normalised point is the trivector
 /// `e_123 + x * e_023 + y * e_013 + z * e_012`. Bitmask encoding:
 ///   - `e_123 = 0b0111` (bits e1,e2,e3)
 ///   - `e_023 = 0b1110` (bits e2,e3,e0)
@@ -72,7 +72,7 @@ impl Point {
 /// Implements the regressive product `a ∨ b = J⁻¹(J(a) ∧ J(b))` using the
 /// Poincaré dual `J` ([`Multivector::dual`]) and its inverse, the left
 /// complement ([`Multivector::undual`]). The wedge of duals computes the
-/// meet in the dual algebra, then `undual` carries the result back.
+/// meet in the dual algebra, then `undual` returns the result.
 ///
 /// Even though the intermediate result is grade 2 (where `J` and `J⁻¹`
 /// happen to coincide), we use `undual` for consistency with [`plane_through`]
@@ -86,8 +86,8 @@ pub fn line_through(p: Point, q: Point) -> Line {
 
 /// Construct the plane through three PGA3 points (`p ∨ q ∨ r`).
 ///
-/// Same regressive-product pattern as [`line_through`]: dualize, wedge in
-/// the dual algebra, undualize. The intermediate grade is 3, on which
+/// Same regressive-product pattern as [`line_through`]: dualise, wedge in
+/// the dual algebra, undualise. The intermediate grade is 3, on which
 /// `dual` and `undual` differ by a sign, so the final `undual` is required
 /// for the correct orientation.
 pub fn plane_through(p: Point, q: Point, r: Point) -> Plane {

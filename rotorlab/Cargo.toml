@@ -1,6 +1,6 @@
 [package]
 name              = "rotorlab"
-description       = "GA-first Rust math-animation engine. Renders explainer videos to mp4 via raw Vulkan + FFmpeg."
+description       = "Rust maths-animation engine on a geometric-algebra core, rendering to mp4 through Vulkan and FFmpeg"
 version                = "0.1.0-alpha.1"
 edition.workspace      = true
 rust-version.workspace = true

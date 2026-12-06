@@ -2,7 +2,7 @@
 //! [`Multivector<Pga2>`] representation.
 //!
 //! Each shape struct in [`super::shapes`] stores only the blades it can
-//! carry. The dense [`Multivector<Pga2>`] in [`crate::multivector`]
+//! hold. The dense [`Multivector<Pga2>`] in [`crate::multivector`]
 //! remains the reference oracle for every operation. This module wires
 //! the two surfaces together with a pair of conversions per shape:
 //!
@@ -22,7 +22,7 @@
 //! floating-point drift.
 //!
 //! [`BridgeError`] is re-exported from [`crate::pga3::bridge`] so the
-//! engine can carry a single shared error type across PGA2 and PGA3
+//! engine can use a single shared error type across PGA2 and PGA3
 //! conversion surfaces. The blade indices reported in
 //! [`crate::pga3::BridgeError::OutOfShape`] are PGA2 bitmasks (0..8) when
 //! produced by this module.
@@ -57,7 +57,7 @@ fn tolerance_for(mv: &Multivector<Pga2>) -> f32 {
     f32::EPSILON * TOLERANCE_FACTOR * scale
 }
 
-/// Verify that every blade in `forbidden` carries a coefficient within
+/// Verify that every blade in `forbidden` has a coefficient within
 /// `tolerance` of zero, returning the first offending blade as a
 /// [`BridgeError::OutOfShape`].
 fn check_forbidden(
@@ -104,7 +104,7 @@ const fn complement<const N: usize>(support: &[usize]) -> [usize; N] {
 }
 
 // Per-shape support bitmasks. Each `*_SUPPORT` lists the blades the
-// shape can carry; each `*_FORBIDDEN` is the complement against the 8
+// shape can have; each `*_FORBIDDEN` is the complement against the 8
 // PGA2 blades. The complement arrays are precomputed at compile time so
 // the runtime extractor walks a small static slice.
 

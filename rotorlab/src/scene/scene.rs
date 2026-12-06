@@ -46,7 +46,7 @@ use crate::scene::frame_context::FrameContext;
 
 /// Per-scene instance-buffer capacity for [`Point`](crate::object::Point)
 /// drawables. 1024 is comfortable for every Plan 3 demo and is well
-/// under the 16 MiB budget desktop GPUs offer for a single
+/// under the 16 MiB limit desktop GPUs offer for a single
 /// host-visible buffer.
 const POINT_INSTANCE_CAPACITY: u32 = 1024;
 
@@ -58,7 +58,7 @@ const LINE_INSTANCE_CAPACITY: u32 = 1024;
 /// Output sink resolved at construction time.
 ///
 /// `Output::Mp4` becomes a child `ffmpeg` process; `Output::PngSequence`
-/// becomes a directory plus a frame counter. Held inside an `Option` on
+/// becomes a directory plus a frame counter. Stored inside an `Option` on
 /// the [`Scene`] so [`Scene::render`] can take ownership without
 /// forcing every move on the struct.
 enum OutputSink {
@@ -96,7 +96,7 @@ pub struct Scene<'anim> {
     fps: u32,
     /// Output resolution as `(width, height)`.
     resolution: (u32, u32),
-    /// Linear-RGBA clear color used between drawables.
+    /// Linear-RGBA clear colour used between drawables.
     background: [f32; 4],
     /// Camera that frames the scene. Read-only once the scene is
     /// constructed.
@@ -135,11 +135,11 @@ pub struct Scene<'anim> {
     /// Cache of GPU pipelines keyed by drawable kind. Populated
     /// lazily by drawables during recording.
     pipeline_cache: PipelineCache,
-    /// Vulkan device shared by every render-side resource. Held last
+    /// Vulkan device shared by every render-side resource. Dropped last
     /// among the GPU fields so it outlives every child.
     #[allow(dead_code)]
     device: Arc<Device>,
-    /// Held so the device's parent stays alive at least as long as the
+    /// Kept so the device's parent stays alive at least as long as the
     /// device. The instance is read by no other field directly but the
     /// Vulkan loader requires it to outlive every device.
     #[allow(dead_code)]
@@ -242,7 +242,7 @@ impl<'anim> Scene<'anim> {
         self.timeline.wait(seconds);
     }
 
-    /// Run the frame loop with no drawables and finalise the output
+    /// Run the frame loop with no drawables and finalize the output
     /// sink.
     ///
     /// Thin wrapper over [`Scene::render_with`] that supplies an empty
@@ -263,7 +263,7 @@ impl<'anim> Scene<'anim> {
         self.render_with(|_, _| {})
     }
 
-    /// Run the frame loop with a per-frame record closure and finalise
+    /// Run the frame loop with a per-frame record closure and finalize
     /// the output sink.
     ///
     /// Frame count is `ceil(timeline.total_run_time() * fps)`. Each
@@ -286,7 +286,7 @@ impl<'anim> Scene<'anim> {
     /// `interpolate(1.0) + finalize` pair without rendering a new
     /// frame.
     ///
-    /// `record_fn` is `FnMut` so the caller can carry per-frame state
+    /// `record_fn` is `FnMut` so the caller can keep per-frame state
     /// (a frame counter, a clone of an `Arc<Mutex<...>>` driven by
     /// custom animations) across calls.
     ///
@@ -427,7 +427,7 @@ impl Drop for Scene<'_> {
                     let _ = enc.finish();
                 }
                 OutputSink::PngSequence { .. } => {
-                    // Nothing to finalise for a PNG sequence; the
+                    // Nothing to finalize for a PNG sequence; the
                     // already-written frames are valid PNGs on disk.
                 }
             }
@@ -436,7 +436,7 @@ impl Drop for Scene<'_> {
 }
 
 /// Marker to keep the [`Drawable`] symbol referenced even when the file
-/// itself does not name a concrete drawable. The cross-references in
+/// itself does not name a drawable. The cross-references in
 /// the `render_with` doc comment relied on the import; this `_` binding
 /// keeps clippy's `unused_import` lint quiet without a `#[allow]`.
 #[allow(dead_code)]
@@ -462,7 +462,7 @@ fn write_bgra_png(
         dst[3] = src[3];
     }
     // Buffer-shape mismatch is a caller-side bug (wrong width/height vs.
-    // bgra length), not an `image` crate failure, so it stays an `Io`
+    // bgra length) and no `image` crate failure, so it stays an `Io`
     // variant. The save error below comes from inside the `image` crate
     // and gets the structured `Image` variant via `?`.
     let img = image::RgbaImage::from_raw(width, height, rgba)

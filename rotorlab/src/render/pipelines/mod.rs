@@ -1,4 +1,4 @@
-//! Concrete graphics pipelines and the [`Pipeline`] trait that lets
+//! Graphics pipelines and the [`Pipeline`] trait that lets
 //! [`PipelineCache`](crate::render::PipelineCache) store them
 //! generically.
 
@@ -14,7 +14,7 @@ pub use triangle::TrianglePipeline;
 
 /// Object-safe interface for a compiled graphics pipeline.
 ///
-/// Implemented by every concrete pipeline (Plan 3 ships
+/// Implemented by every pipeline (Plan 3 ships
 /// [`TrianglePipeline`], Tasks 4 and 6 add the point and line
 /// pipelines). Stored by
 /// [`PipelineCache`](crate::render::PipelineCache) as

@@ -7,10 +7,10 @@
 //!
 //! The shape-struct API is currently a thin delegated wrapper, so on
 //! today's code the parity is exact modulo the float roundoff that
-//! creeps in when the dense result carries sub-tolerance values on
+//! creeps in when the dense result contains sub-tolerance values on
 //! out-of-shape blades. A future optimisation pass that replaces each
 //! delegated body with a hand-derived closed-form expression will
-//! continue to be guarded by these parity assertions.
+//! continue to be checked by these parity assertions.
 //!
 //! Random instances are produced by a local linear-congruential
 //! generator with a fixed seed so the suite stays deterministic without

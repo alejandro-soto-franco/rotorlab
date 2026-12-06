@@ -31,7 +31,7 @@ fn renders_one_triangle_frame() {
         .unwrap();
     let mut out = vec![0u8; 320 * 180 * 4];
     target.read_to_host(&mut out).unwrap();
-    // Sanity: at least one pixel is not the clear color.
+    // Sanity: at least one pixel is not the clear colour.
     let clear_b = (0.07 * 255.0) as u8;
     let any_nontrivial = out
         .chunks(4)

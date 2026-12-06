@@ -2,7 +2,7 @@
 //! rendered as a screen-space-thickness rectangle via the
 //! [`LinePipeline`](crate::render::pipelines::LinePipeline).
 //!
-//! Each [`Line`] carries two PGA3 endpoints and a [`Stroke`].
+//! Each [`Line`] has two PGA3 endpoints and a [`Stroke`].
 //! [`Drawable::record`] converts the line into a
 //! [`LineInstance`] ready for
 //! upload to the pipeline's instance buffer. The actual command-buffer
@@ -15,7 +15,7 @@
 //! - [`Line::new`] takes two explicit PGA3 endpoints (the primary
 //!   path).
 //! - [`Line::from_pga`] takes a PGA3 line bivector plus a `view_extent`
-//!   and returns the segment of length `2 * view_extent` centered at
+//!   and returns the segment of length `2 * view_extent` centred at
 //!   the line's closest point to the origin. Plan 3 simplifies the
 //!   general case to lines through the origin (moment vanishes);
 //!   Plan 5+ extends to general-position lines and a true bounding
@@ -43,7 +43,7 @@ pub struct Line {
     pub a: shapes::Point,
     /// Second endpoint in world space (PGA3 trivector).
     pub b: shapes::Point,
-    /// Stroke styling (color + screen-pixel thickness).
+    /// Stroke styling (colour + screen-pixel thickness).
     pub stroke: Stroke,
 }
 
@@ -56,7 +56,7 @@ impl Line {
 
     /// Extract a finite segment from a PGA3 line bivector by walking
     /// `view_extent` units in each direction along the line's
-    /// (normalized) Euclidean direction, starting from the closest
+    /// (normalised) Euclidean direction, starting from the closest
     /// point to the origin.
     ///
     /// The direction is read from the bivector's `e23`, `e13`, `e12`
@@ -73,8 +73,8 @@ impl Line {
     /// **Plan 5+ follow-up:** extract the closest point via
     /// `(m × d) / |d|^2` (using the moment bitmasks `e01 = 0b1001`,
     /// `e02 = 0b1010`, `e03 = 0b1100`) and intersect with the camera
-    /// frustum's bounding sphere instead of walking a fixed
-    /// `view_extent`.
+    /// frustum's bounding sphere. A fixed
+    /// `view_extent` is not walked.
     ///
     /// Returns a stroke styled with [`Stroke::default_white`]; callers
     /// who need a different stroke construct via [`Line::new`] or

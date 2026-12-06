@@ -1,4 +1,4 @@
-//! rotorlab: GA-first Rust math-animation engine.
+//! Rust maths-animation engine on a geometric-algebra core.
 //!
 //! See the [crate README](../README.md) for an overview.
 

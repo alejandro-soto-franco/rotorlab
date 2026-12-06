@@ -54,7 +54,7 @@ impl Algebra for Pga4 {
 /// The PGA4 Cayley table: `[i][j] = (sign, result_blade)` for `e_i * e_j`,
 /// where `e_k` denotes the basis blade with bitmask `k`.
 ///
-/// Materialized at compile time from the const-fn `blade_product_sign`.
+/// Materialised at compile time from the const-fn `blade_product_sign`.
 pub const PGA4_CAYLEY: [[(i8, u64); 32]; 32] = pga4_cayley_table();
 
 /// Flat row-major version of [`PGA4_CAYLEY`], length `32 * 32 = 1024`.
@@ -103,7 +103,7 @@ use crate::multivector::Multivector;
 /// PGA4 has `C(5, 2) = 10` grade-2 blades: six purely Euclidean
 /// (combinations of `e1, e2, e3, e4`) and four containing `e0`. The
 /// Euclidean bivectors are the rotation planes; the `e0`-bearing
-/// bivectors are the translation directions. This newtype carries no
+/// bivectors are the translation directions. This newtype has no
 /// invariant beyond "the underlying multivector is a grade-2 element";
 /// callers select the geometric meaning by which blade(s) they populate.
 #[derive(Copy, Clone, Default)]

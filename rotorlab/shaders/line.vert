@@ -42,7 +42,7 @@ void main() {
     // Half-thickness offset:
     //   screen_offset_pixels = side * (thickness / 2) * n
     //   clip_offset = screen_offset_pixels * 2 / viewport, scaled by w to
-    //   survive the perspective divide.
+    //   stay correct through the perspective divide.
     vec2 screen_offset = side * (in_thickness * 0.5) * n;
     vec2 clip_offset = (screen_offset * 2.0) / pc.viewport;
 

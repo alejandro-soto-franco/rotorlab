@@ -173,7 +173,7 @@ mod tests {
 
     #[test]
     fn to_euclidean_non_unit_weight_normalizes() {
-        // A point with weight 2 carrying coefficients (4, 6) is the same
+        // A point with weight 2 with coefficients (4, 6) is the same
         // projective point as the unit-weight point (2, 3).
         let mut mv: Multivector<Pga2> = Multivector::zero();
         mv.set(0b011, 2.0);

@@ -1,4 +1,4 @@
-//! A headless render target: color image + memory + readback staging buffer.
+//! A headless render target: colour image + memory + readback staging buffer.
 
 use crate::error::RenderError;
 use crate::render::device::Device;
@@ -7,7 +7,7 @@ use std::sync::Arc;
 
 /// One image we can render into and copy back to host memory.
 ///
-/// Resources: VkImage (color attachment), backing VkDeviceMemory,
+/// Resources: VkImage (colour attachment), backing VkDeviceMemory,
 /// VkImageView (for the framebuffer), VkBuffer (staging, host-visible) for
 /// readback, backing VkDeviceMemory for the staging buffer.
 ///
@@ -21,7 +21,7 @@ pub struct HeadlessRenderTarget {
     pub width: u32,
     /// Height in pixels.
     pub height: u32,
-    /// The color image.
+    /// The colour image.
     pub image: vk::Image,
     /// Memory backing the image.
     pub image_memory: vk::DeviceMemory,
@@ -207,7 +207,7 @@ impl HeadlessRenderTarget {
         // Step 1: map the staging memory into host address space.
         // Safety: `self.staging_memory` is a valid HOST_VISIBLE | HOST_COHERENT
         // allocation belonging to `self.device.raw`. Offset 0, WHOLE_SIZE covers
-        // the entire allocation. No other thread holds a concurrent map.
+        // the entire allocation. No other thread has a concurrent map.
         let mapped = unsafe {
             self.device
                 .raw

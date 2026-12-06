@@ -1,17 +1,17 @@
 # rotorlab
 
-Math-animation engine for explainer videos, written in Rust, built on a const-generic geometric-algebra core, rendered via raw Vulkan.
+Maths-animation engine for explainer videos. It is written in Rust, uses a const-generic geometric-algebra core and renders with raw Vulkan.
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE-APACHE)
 
-**Status:** v0.0.1, `rotorlab-ga` (geometric-algebra core) only. The animation engine ships in v0.1.
+Version 0.0.1 contains `rotorlab-ga`, the geometric-algebra core. The animation engine is planned for 0.1.
 
 ## Crates
 
-| Crate | Purpose |
+| Crate | Contents |
 |---|---|
-| [`rotorlab-ga`](rotorlab-ga/) | Pure const-generic GA: PGA3 multivectors, motors, geometric/outer/inner products. No I/O, no GPU. |
-| `rotorlab` (v0.1) | Animation engine. Vulkan render path, scene graph, FFmpeg encode, LaTeX text. |
+| [`rotorlab-ga`](rotorlab-ga/) | Const-generic geometric algebra: PGA3 multivectors, motors, and geometric, outer and inner products. It does no I/O and needs no GPU. |
+| `rotorlab` (0.1) | Animation engine with a Vulkan render path, scene graph, FFmpeg encoding and LaTeX text. |
 
 ## License
 

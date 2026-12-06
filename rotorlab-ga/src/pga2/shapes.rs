@@ -11,9 +11,9 @@
 //!    minimal subset required by each primitive (12 to 16 bytes).
 //! 2. Keep cache-resident data dense by packing only the live blades
 //!    contiguously, with no `0.0` padding for blades the type cannot
-//!    carry.
+//!    hold.
 //! 3. Expose semantically named fields (`e_12`, `e_02`, ...) so call
-//!    sites can manipulate blades by name rather than by bitmask
+//!    sites can manipulate blades by name, with no bitmask
 //!    indexing.
 //!
 //! Round-tripping with [`Multivector<Pga2>`] is the responsibility of
@@ -128,7 +128,7 @@ unsafe impl bytemuck::Pod for Line {}
 /// Bivectors arise as rotor / translator generators and as arbitrary
 /// grade-2 elements. The field layout matches [`Point`]'s by
 /// construction (PGA2 points are themselves grade-2 bivectors); the
-/// newtype distinction is semantic, not structural.
+/// newtype distinction is semantic.
 #[repr(C)]
 #[derive(Copy, Clone, Default, Debug)]
 pub struct Bivector {
@@ -200,10 +200,10 @@ pub struct Translator {
     /// square to zero, so `exp` truncates after the linear term).
     pub s: f32,
     /// Coefficient on `e_02` (bitmask `0b110`); null bivector
-    /// component carrying half the x-translation.
+    /// component with half the x-translation.
     pub e_02: f32,
     /// Coefficient on `e_01` (bitmask `0b101`); null bivector
-    /// component carrying half the y-translation.
+    /// component with half the y-translation.
     pub e_01: f32,
 }
 

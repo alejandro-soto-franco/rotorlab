@@ -6,7 +6,7 @@
 //! [`Transform`](crate::animation::Transform),
 //! [`FadeIn`](crate::animation::FadeIn),
 //! [`FadeOut`](crate::animation::FadeOut)) operate on any drawable that
-//! opts in, without those animations needing to know the concrete
+//! opts in, without those animations needing to know the specific
 //! drawable type.
 //!
 //! - [`Translatable`] additive translation in world space.

@@ -1,4 +1,4 @@
-//! 5-second 1080p mp4 of a tricolor triangle, animated only by clear-color hue cycling.
+//! 5-second 1080p mp4 of a tricolor triangle, animated only by clear-colour hue cycling.
 //!
 //! Run with: `cargo run --release --example triangle_demo`
 //! Output: `triangle_demo.mp4` in the current working directory.

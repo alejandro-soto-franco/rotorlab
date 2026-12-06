@@ -22,7 +22,7 @@ use crate::scalar::Scalar;
 /// motion via the sandwich product.
 ///
 /// Defined as a transparent newtype around [`Multivector<A>`]. The wrapper
-/// type carries no extra data; it exists only to mark the multivector as a
+/// type has no extra data; it exists only to mark the multivector as a
 /// motor in the type system so callers cannot accidentally pass an arbitrary
 /// multivector where a unit motor is required.
 #[derive(Copy, Clone)]
@@ -89,8 +89,8 @@ impl<A: Algebra> Motor<A> {
     /// Compose two motors: `(self ∘ other)(x) = self(other(x))`.
     ///
     /// Realised as the geometric product `self.0 * other.0`; verifying
-    /// that the result is again a unit motor (rather than picking up a
-    /// non-unit norm under round-off) is the caller's responsibility.
+    /// that the result is again a unit motor, with no non-unit norm from
+    /// round-off, is the caller's responsibility.
     pub fn compose(&self, other: &Motor<A>) -> Motor<A> {
         Motor(self.0.geometric(&other.0))
     }
@@ -126,7 +126,7 @@ impl<A: Algebra> Motor<A> {
     /// The Euclidean-bivector subspace of an arbitrary algebra is the set
     /// of grade-2 blades whose bitmask shares no factor with
     /// [`Algebra::NULL_MASK`]. Enumerating that subspace by iterating
-    /// `0..A::N_BLADES` and gating on
+    /// `0..A::N_BLADES` and testing
     /// `count_ones() == 2 && (b & NULL_MASK) == 0` lets the same loop
     /// serve PGA3 (one null factor `e0`, three Euclidean planes) and
     /// purely Euclidean algebras such as Cl(3, 0, 0).

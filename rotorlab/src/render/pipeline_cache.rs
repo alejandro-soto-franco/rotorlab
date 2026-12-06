@@ -15,7 +15,7 @@
 //! and a multi-threaded recording path would only need this type to be
 //! shared. A per-id [`OnceCell`](std::cell::OnceCell)-style storage is
 //! a possible later optimisation; for now `Mutex<HashMap>` keeps the
-//! API simple and the contention low (one lock per drawable, not per
+//! API simple and the contention low (one lock per drawable, with none per
 //! draw).
 //!
 //! # Lifetime
@@ -53,7 +53,7 @@ pub enum PipelineId {
 /// [`PipelineCache::get_or_create`].
 #[derive(Default)]
 pub struct PipelineCache {
-    /// One slot per [`PipelineId`]. The lock is held only across the
+    /// One slot per [`PipelineId`]. The lock is taken only across the
     /// short critical sections that read or insert; pipeline
     /// construction itself runs outside the lock so a slow factory does
     /// not block other slots.

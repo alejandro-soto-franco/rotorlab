@@ -1,4 +1,4 @@
-//! Scene configuration: framerate, resolution, clear color, output sink.
+//! Scene configuration: framerate, resolution, clear colour, output sink.
 
 use std::path::PathBuf;
 
@@ -49,7 +49,7 @@ pub enum Output {
     /// Single `.mp4` file produced by piping BGRA frames into a child
     /// `ffmpeg` process. `crf` controls quality (lower is better;
     /// 18 is visually lossless, 23 is ffmpeg's default). `preset` is the
-    /// x264 speed/efficiency tradeoff.
+    /// x264 speed and efficiency setting.
     Mp4 {
         /// Path to the output `.mp4` file. Will be overwritten if it
         /// exists.
@@ -88,7 +88,7 @@ pub struct SceneConfig {
     /// Output resolution as `(width, height)` in pixels. Default:
     /// `(1920, 1080)`.
     pub resolution: (u32, u32),
-    /// Clear color in linear RGBA, range `[0.0, 1.0]`. Default:
+    /// Clear colour in linear RGBA, range `[0.0, 1.0]`. Default:
     /// `[0.02, 0.02, 0.02, 1.0]` (near-black).
     pub background: [f32; 4],
     /// Output sink: mp4 file or PNG sequence.

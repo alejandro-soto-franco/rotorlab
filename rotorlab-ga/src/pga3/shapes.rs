@@ -11,9 +11,9 @@
 //!    minimal subset required by each primitive (16 to 32 bytes).
 //! 2. Keep cache-resident data dense by packing only the live blades
 //!    contiguously, with no `0.0` padding for blades the type cannot
-//!    carry.
+//!    hold.
 //! 3. Expose semantically named fields (`e_023`, `e_12`, ...) so call
-//!    sites can manipulate blades by name rather than by bitmask
+//!    sites can manipulate blades by name, with no bitmask
 //!    indexing.
 //!
 //! Round-tripping with [`Multivector<Pga3>`] is the responsibility of
@@ -122,7 +122,7 @@ unsafe impl bytemuck::Zeroable for Plane {}
 // so `Pod` applies.
 unsafe impl bytemuck::Pod for Plane {}
 
-/// Named-field PGA3 line: a grade-2 element carrying a Plücker-style
+/// Named-field PGA3 line: a grade-2 element with a Plücker-style
 /// pair (Euclidean direction part `e_12, e_13, e_23` and null moment
 /// part `e_01, e_02, e_03`).
 ///
@@ -259,13 +259,13 @@ pub struct Translator {
     /// square to zero, so `exp` truncates after the linear term).
     pub s: f32,
     /// Coefficient on `e_01` (bitmask `0b1001`); null bivector
-    /// component carrying half the x-translation.
+    /// component with half the x-translation.
     pub e_01: f32,
     /// Coefficient on `e_02` (bitmask `0b1010`); null bivector
-    /// component carrying half the y-translation.
+    /// component with half the y-translation.
     pub e_02: f32,
     /// Coefficient on `e_03` (bitmask `0b1100`); null bivector
-    /// component carrying half the z-translation.
+    /// component with half the z-translation.
     pub e_03: f32,
 }
 

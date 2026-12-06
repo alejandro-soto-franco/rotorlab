@@ -62,7 +62,7 @@ impl Device {
             .queue_family_index(graphics_family_index)
             .queue_priorities(&queue_priorities);
 
-        // Step 4: build VkDeviceCreateInfo — no extensions, no layers.
+        // Step 4: build VkDeviceCreateInfo with no extensions, no layers.
         let queue_create_infos = [queue_create_info];
         let create_info = vk::DeviceCreateInfo::default().queue_create_infos(&queue_create_infos);
 
@@ -94,7 +94,7 @@ impl Device {
 impl Drop for Device {
     fn drop(&mut self) {
         // Safety: this is the only owner of `self.raw`; no in-flight Vulkan
-        // operations remain because all child resources hold an Arc<Device>
+        // operations remain because all child resources keep an Arc<Device>
         // and are destroyed before the device. The parent instance is kept
         // alive via `self.instance` (Arc<Instance>) and will be dropped after.
         unsafe {

@@ -131,7 +131,7 @@ fn xy_plane_pga() -> shapes::Plane {
     }
 }
 
-/// True when the lavapipe gating env var is set to a non-empty value.
+/// True when the lavapipe selection env var is set to a non-empty value.
 fn lavapipe_mode() -> bool {
     std::env::var(LAVAPIPE_ENV)
         .map(|v| !v.is_empty())
@@ -176,16 +176,16 @@ fn demo_camera(resolution: (u32, u32)) -> Camera {
     )
 }
 
-/// Outcome of attempting the shared render once. Held inside a
+/// Outcome of attempting the shared render once. Stored inside a
 /// [`OnceLock`] so the bundle test and each per-frame test see the
 /// same render.
 enum RenderState {
-    /// Render succeeded; the temp directory holds the PNG sequence and
+    /// Render succeeded; the temp directory has the PNG sequence and
     /// stays alive for the test process. The frame count comes back
     /// from [`Scene::render_with`] so individual tests can assert
     /// `>= 1740`.
     Rendered {
-        /// Held to keep the directory alive across the test run.
+        /// Keeps the directory alive across the test run.
         _dir: tempfile::TempDir,
         /// Path to the directory.
         path: PathBuf,

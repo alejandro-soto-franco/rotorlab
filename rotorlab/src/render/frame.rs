@@ -175,7 +175,7 @@ impl FrameRecorder {
         }
 
         // Step 7: end the render pass. The render pass's final_layout for the
-        // color attachment is TRANSFER_SRC_OPTIMAL, so the driver transitions
+        // colour attachment is TRANSFER_SRC_OPTIMAL, so the driver transitions
         // the image automatically at vkCmdEndRenderPass.
         // Safety: we are inside a render pass subpass; this ends it correctly.
         unsafe {
@@ -206,7 +206,7 @@ impl FrameRecorder {
 
         // Safety: `target.image` is in TRANSFER_SRC_OPTIMAL layout (set by the
         // render pass final_layout above). `target.staging_buffer` is a valid
-        // TRANSFER_DST buffer large enough to hold `width * height * 4` bytes.
+        // TRANSFER_DST buffer large enough for `width * height * 4` bytes.
         unsafe {
             self.device.raw.cmd_copy_image_to_buffer(
                 self.command_buffer,
@@ -252,7 +252,7 @@ impl FrameRecorder {
         }
 
         // Step 12: reset the fence to unsignaled for the next render call.
-        // Safety: `self.fence` is currently in the signaled state (Step 11
+        // Safety: `self.fence` is currently in the signalled state (Step 11
         // returned SUCCESS). Resetting it here makes it safe to reuse.
         unsafe {
             self.device
@@ -268,7 +268,7 @@ impl FrameRecorder {
     ///
     /// Identical to [`render_triangle`](Self::render_triangle) but with
     /// no pipeline bind, no vertex buffer bind, and no draw call: the
-    /// render pass simply clears the color attachment to `clear_color`
+    /// render pass simply clears the colour attachment to `clear_color`
     /// and the engine copies the result to the staging buffer.
     ///
     /// This is the path used by Plan 3 Task 2's `Scene::render` for a
@@ -305,7 +305,7 @@ impl FrameRecorder {
         }
 
         // Step 3: begin and immediately end the render pass. The render
-        // pass loadOp is CLEAR, so this clears the color attachment to
+        // pass loadOp is CLEAR, so this clears the colour attachment to
         // `clear_color`; the final layout transition still runs at
         // EndRenderPass, leaving the image in TRANSFER_SRC_OPTIMAL.
         let clear_values = [vk::ClearValue {
@@ -338,7 +338,7 @@ impl FrameRecorder {
 
         // Safety: we are inside a render pass subpass; this ends it
         // correctly. No draw calls are issued; the load-clear is the
-        // only color-attachment write.
+        // only colour-attachment write.
         unsafe {
             self.device.raw.cmd_end_render_pass(self.command_buffer);
         }
@@ -412,7 +412,7 @@ impl FrameRecorder {
         }
 
         // Step 8: reset the fence to unsignaled for the next render call.
-        // Safety: `self.fence` is currently in the signaled state (Step 7
+        // Safety: `self.fence` is currently in the signalled state (Step 7
         // returned SUCCESS). Resetting it here makes it safe to reuse.
         unsafe {
             self.device
@@ -636,7 +636,7 @@ impl FrameRecorder {
         }
 
         // Step 7: end the render pass. The render pass's final_layout
-        // for the color attachment is TRANSFER_SRC_OPTIMAL, so the
+        // for the colour attachment is TRANSFER_SRC_OPTIMAL, so the
         // driver transitions the image automatically.
         // Safety: we are inside a render pass subpass; this ends it
         // correctly.
@@ -714,7 +714,7 @@ impl FrameRecorder {
 
         // Step 12: reset the fence to unsignaled for the next render
         // call.
-        // Safety: `self.fence` is currently in the signaled state
+        // Safety: `self.fence` is currently in the signalled state
         // (Step 11 returned SUCCESS).
         unsafe {
             self.device
