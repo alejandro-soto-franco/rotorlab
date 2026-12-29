@@ -4,7 +4,7 @@ Const-generic geometric algebra (GA) core of the [rotorlab](https://github.com/a
 
 [![crates.io](https://img.shields.io/crates/v/rotorlab-ga.svg)](https://crates.io/crates/rotorlab-ga)
 [![docs.rs](https://img.shields.io/docsrs/rotorlab-ga)](https://docs.rs/rotorlab-ga)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](../LICENSE-APACHE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE-APACHE)
 
 ## Geometric algebra core
 
