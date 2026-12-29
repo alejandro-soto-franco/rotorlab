@@ -4,7 +4,7 @@ Maths-animation engine for explainer videos. It is written in Rust, uses a const
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE-APACHE)
 
-Version 0.0.1 contains `rotorlab-ga`, the geometric-algebra core. The animation engine is planned for 0.1.
+The independently released `rotorlab-ga` core supports PGA2, PGA3 and PGA4. The Vulkan animation engine remains on its separate prerelease track.
 
 ## Crates
 

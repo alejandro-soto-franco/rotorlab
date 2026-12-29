@@ -193,7 +193,7 @@ impl<A: Algebra> Multivector<A> {
         out
     }
 
-    /// Inner product (left contraction) `self · rhs`.
+    /// Symmetric grade-difference inner product `self · rhs`.
     ///
     /// Defined as the grade-`|r - s|` part of the geometric product when
     /// `self` is grade `r` and `rhs` is grade `s`. Implemented blade-wise:
@@ -219,6 +219,48 @@ impl<A: Algebra> Multivector<A> {
                 let cur = out.get(out_blade as usize);
                 let contrib = A::Scalar::from_sign(sign) * a * b;
                 out.set(out_blade as usize, cur + contrib);
+            }
+        }
+        out
+    }
+
+    /// Left contraction, selecting grade `s-r` of the geometric product
+    /// for homogeneous inputs of grades `r <= s`. Otherwise the result is zero.
+    /// Extended bilinearly to inhomogeneous multivectors. No reversion is applied.
+    pub fn left_contract(&self, rhs: &Self) -> Self {
+        self.contract(rhs, true)
+    }
+
+    /// Right contraction, selecting grade `r-s` of the geometric product
+    /// for homogeneous inputs of grades `r >= s`. Otherwise the result is zero.
+    /// Extended bilinearly to inhomogeneous multivectors. No reversion is applied.
+    pub fn right_contract(&self, rhs: &Self) -> Self {
+        self.contract(rhs, false)
+    }
+
+    fn contract(&self, rhs: &Self, left: bool) -> Self {
+        let mut out = Self::zero();
+        let n = A::N_BLADES;
+        for i in 0..n {
+            let a = self.get(i);
+            let gi = i.count_ones();
+            for j in 0..n {
+                let gj = j.count_ones();
+                let target = if left {
+                    gj.checked_sub(gi)
+                } else {
+                    gi.checked_sub(gj)
+                };
+                let Some(target) = target else { continue };
+                let (sign, blade) = A::CAYLEY[i * n + j];
+                if sign == 0 || blade.count_ones() != target {
+                    continue;
+                }
+                let cur = out.get(blade as usize);
+                out.set(
+                    blade as usize,
+                    cur + A::Scalar::from_sign(sign) * a * rhs.get(j),
+                );
             }
         }
         out
